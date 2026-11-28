@@ -33,7 +33,7 @@ val propFixPatch = rawResourcePatch(
 val skyGfxPatch = rawResourcePatch(
     name = "Add PS2 graphics",
     description = "Adds SkyGfx: PS2 colours and timecyc, radiosity, distant lamp coronas and post effects, the PC " +
-        "graphics settings the phone menu hides (draw distance, shadows, anti-aliasing and more) and AMD FSR 1 upscaling.",
+        "graphics settings the phone menu hides (draw distance, shadows, anti-aliasing and more), a 60 FPS / unlimited frame rate option and AMD FSR 1 upscaling.",
     default = true,
 ) {
     compatibleWith(GTASA_DE)
