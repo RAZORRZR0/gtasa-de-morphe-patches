@@ -1,3 +1,9 @@
+## [1.6.1](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.6.0...v1.6.1) (2026-11-28)
+
+### 🐛 Bug Fixes
+
+* GTA: SA: Add extra map props: patching no longer fails with "needs internet" on Morphe Manager 2.7+ ([a9375f2](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/a9375f2e9d1c5bc2749ac49f2c693232b0c2c6c9))
+
 ## [1.6.1-dev.1](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.6.0...v1.6.1-dev.1) (2026-11-28)
 
 ### 🐛 Bug Fixes
