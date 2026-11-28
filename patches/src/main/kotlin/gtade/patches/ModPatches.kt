@@ -100,6 +100,19 @@ val loadingMusicPatch = rawResourcePatch(
 }
 
 @Suppress("unused")
+val qolPatch = rawResourcePatch(
+    name = "Add quality-of-life tools",
+    description = "Adds QoL: save anywhere, teleport to the map waypoint, keep weapons after death or arrest, " +
+        "auto-reload when switching weapons, a HUD toggle for screenshots and pedestrian and traffic density, and " +
+        "skips the startup logos, legal and privacy screens. Its settings are on the pause menu's mods page.",
+    default = true,
+) {
+    compatibleWith(GTASA_DE)
+    dependsOn(modLoaderPatch)
+    execute { addMod("libqol.so", "QoL.ini") }
+}
+
+@Suppress("unused")
 val rubbishPatch = rawResourcePatch(
     name = "Add blowing litter",
     description = "Adds Rubbish-DE by H4V3NART: loose litter on the streets that blows around when vehicles pass. " +
