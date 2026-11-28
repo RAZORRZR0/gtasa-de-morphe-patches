@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-11-21T00:17:39",
-  "description": "## [1.5.1](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.5.0...v1.5.1) (2026-11-21)\n\n### 🐛 Bug Fixes\n\n* GTA: Chinatown Wars: Infinite ammo no longer crashes the game when entering a car ([1852d95](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/1852d957870f6e6429715893e4ca42df72e15742))\n* Install a Play Store install patched (extract native libraries) ([8a0bc3f](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/8a0bc3fc3bc26ead7754edf72a18a25acf0b503e))",
-  "download_url": "https://github.com/RAZORRZR0/gtasa-de-morphe-patches/releases/download/v1.5.1/patches-1.5.1.mpp",
+  "created_at": "2026-11-28T16:25:09",
+  "description": "## [1.6.0](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.5.1...v1.6.0) (2026-11-28)\n\n### ✨ New Features\n\n* GTA: SA: Add mod menu: settings pages for every mod, buttons, explanations and reset ([c4b98b9](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/c4b98b99ddacd434427771b4127475f3dc89c8a9))\n* GTA: SA: Add PS2 graphics: 60 FPS and unlimited frame rate option ([98f8663](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/98f8663ddafecd973ae3ac47ff190e5d3a17d397))\n* GTA: SA: Add quality-of-life tools ([73ab76e](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/73ab76ecfb7522ca1453a3078be07f60db392a4a))",
+  "download_url": "https://github.com/RAZORRZR0/gtasa-de-morphe-patches/releases/download/v1.6.0/patches-1.6.0.mpp",
   "signature_download_url": "",
-  "version": "1.5.1"
+  "version": "1.6.0"
 }
