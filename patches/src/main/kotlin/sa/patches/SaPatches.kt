@@ -37,6 +37,7 @@ private const val START_MODLOADER = "Lgtade/boot/Boot;->startModloader()V"
 // Boot copies assets/gtade/files/ to Android/data/com.rockstargames.gtasa/files/, where the mod loader reads its mods.
 private const val MODS = "assets/gtade/files/modloader"
 private const val PERF_OVERLAY = "$MODS/PerfOverlay"
+private const val PROJECT_PROPS = "$MODS/Project Props 4"
 
 // gtade.boot.Boot.SET_BY_PATCH: on lines with it, a re-patch writes the patch's value over the user's.
 private const val SET_BY_PATCH = "; set by the patch"
@@ -63,11 +64,7 @@ private val modloaderLibrariesPatch = rawResourcePatch {
 @Suppress("unused")
 val modloaderPatch = bytecodePatch(
     name = "Add mod loader",
-    description = "Adds Mod Loader, a port of the PC modloader by thelink2012 (github.com/RAZORRZR0/modloader-android). " +
-        "Put mods in folders under Android/data/com.rockstargames.gtasa/files/modloader/: data files, models and " +
-        "textures (.dff, .txd, .col, .ifp, replacing the IMG archives' entries), text (.fxt, .gxt), main.scm and " +
-        "plugins (.so) load from there without touching the game's files. Its page in the game's Options turns mods " +
-        "on and off and sets their priority.",
+    description = "Mod Loader (port of thelink2012's modloader). Put mods in folders under Android/data/com.rockstargames.gtasa/files/modloader/; manage them in Options, Mod Loader.",
     default = true,
 ) {
     compatibleWith(GTASA_CLASSIC)
@@ -87,6 +84,15 @@ val modloaderPatch = bytecodePatch(
         // Right after the game's library: the mods are synced, then the loader hooks the game before it starts.
         clinit.addInstruction(game[0] + 1, "invoke-static {}, $START_MODLOADER")
     }
+}
+
+/**
+ * Installs a mod into modloader/[folder]/: each pair is (name there, name in the patches file). The folder names
+ * are the ones the mods' READMEs suggest, so a patch replaces a copy installed by hand. No ini is shipped: each
+ * plugin writes its own on the first start, and the user's edits to it survive a re-patch.
+ */
+private fun ResourcePatchContext.addMod(folder: String, vararg files: Pair<String, String>) {
+    for ((name, res) in files) get("$MODS/$folder/$name", false).apply { parentFile.mkdirs() }.writeBytes(bundled(res))
 }
 
 /** Sets [key] in PerfOverlay.ini to [value], marked so a later re-patch sets it again. */
@@ -119,13 +125,7 @@ private val perfOverlayPatch = rawResourcePatch {
 @Suppress("unused")
 val fastRenderQueuePatch = rawResourcePatch(
     name = "Speed up rendering",
-    description = "Fixes the engine's biggest bottleneck. The game thread hands its drawing to a render thread " +
-        "through a command queue, but the render thread held the queue's lock while running every command, so the two " +
-        "threads took turns instead of working at the same time and woke each other with a system call per command. " +
-        "With the fix the render thread draws without the lock. On a Poco F6 with heavy mods, in the 2-minute " +
-        "benchmark flight: 41.7 to 59 FPS on average, 1% lows 19.6 to 31-35 FPS, and frames over 50 ms 62 to 2-7. " +
-        "Installs PerfOverlay in the mod loader's folder; " +
-        "FastRenderQueue = 0 in its PerfOverlay.ini turns the fix off.",
+    description = "Lets the render thread draw without holding the command queue's lock. Benchmark: 41.7 to 59 FPS average, 1% low 19.6 to 31-35 FPS.",
     default = true,
 ) {
     compatibleWith(GTASA_CLASSIC)
@@ -136,8 +136,7 @@ val fastRenderQueuePatch = rawResourcePatch(
 @Suppress("unused")
 val frameRatePatch = rawResourcePatch(
     name = "Unlock 60 FPS",
-    description = "Keeps the game's frame limiter off, so it runs at up to 60 FPS. The game turns the limiter on by " +
-        "itself, for good, once it averages under 50 FPS for three minutes, which locks heavily modded games at 30 FPS.",
+    description = "Stops the game from locking itself to 30 FPS after a few minutes under 50 FPS.",
     default = true,
 ) {
     compatibleWith(GTASA_CLASSIC)
@@ -147,7 +146,7 @@ val frameRatePatch = rawResourcePatch(
         default = 0,
         values = mapOf("Off: up to 60 FPS" to 0, "On: 30 FPS, cooler and longer battery" to 1, "The game decides" to -1),
         title = "Frame limiter",
-        description = "Off runs at up to 60 FPS. On keeps 30 FPS. The game decides is the unpatched behaviour.",
+        description = "Off: up to 60 FPS. On: 30 FPS. The game decides: as unpatched.",
     )
     execute { setPerfOverlay("FrameLimiter" to (limit ?: 0)) }
 }
@@ -155,9 +154,7 @@ val frameRatePatch = rawResourcePatch(
 @Suppress("unused")
 val performanceHintPatch = rawResourcePatch(
     name = "Raise CPU clocks for late frames",
-    description = "Puts the game thread and the render thread in an Android performance hint session (Android 13 and " +
-        "later) with the target frame time, so the system raises the CPU clocks when frames run late. The two threads " +
-        "take turns, so neither looks busy on its own and the governor otherwise keeps the clocks low.",
+    description = "Asks Android (13+) to raise CPU clocks when frames run late.",
     default = true,
 ) {
     compatibleWith(GTASA_CLASSIC)
@@ -167,7 +164,7 @@ val performanceHintPatch = rawResourcePatch(
         default = 60,
         values = mapOf("60 FPS" to 60, "45 FPS" to 45, "30 FPS" to 30),
         title = "Target frame rate",
-        description = "The frame time the system is asked to keep. The overlay also colours its numbers against it.",
+        description = "The frame rate to hold; the overlay colours its numbers against it.",
     )
     execute { setPerfOverlay("PerformanceHint" to 1, "TargetFps" to (target ?: 60)) }
 }
@@ -175,10 +172,7 @@ val performanceHintPatch = rawResourcePatch(
 @Suppress("unused")
 val overlayPatch = rawResourcePatch(
     name = "Show performance overlay",
-    description = "Shows an RTSS-style overlay over the game: FPS, frame time, 1% and 0.1% lows, a frame time graph, " +
-        "CPU load (whole game and main thread), CPU cluster clocks, RAM, battery charge, power draw and temperature, " +
-        "and the phone's thermal state. Its look and every line can be changed in Android/data/" +
-        "com.rockstargames.gtasa/files/modloader/PerfOverlay/PerfOverlay.ini.",
+    description = "RTSS-style overlay: FPS, frame time, lows, graph, CPU, RAM, battery, temperature. Edit PerfOverlay.ini to change it.",
     default = false,
 ) {
     compatibleWith(GTASA_CLASSIC)
@@ -207,7 +201,7 @@ val overlayPatch = rawResourcePatch(
         key = "system",
         default = true,
         title = "CPU, RAM, battery and temperature",
-        description = "The lines under the frame rate. Off leaves only FPS, frame time and lows.",
+        description = "Off shows only FPS, frame time and lows.",
     )
     execute {
         val sys = if (system != false) 1 else 0
@@ -222,11 +216,7 @@ val overlayPatch = rawResourcePatch(
 @Suppress("unused")
 val benchmarkPatch = rawResourcePatch(
     name = "Add benchmark mode",
-    description = "Runs a repeatable stutter test at every start: shortly after the game shows, the player flies in a " +
-        "straight line from Grove Street to San Fierro (5 km), 0.6 m above the ground or the roofs below and through " +
-        "walls, while traffic and pedestrians spawn around them as when driving. The overlay shows the progress, then " +
-        "the average FPS, 1% low, frames over 50 ms and the worst frame; each result is also added to " +
-        "files/modloader/PerfOverlay/Benchmark.txt. Start it on foot. Patch again without it to stop it.",
+    description = "At every start, flies the player from Grove Street to San Fierro and shows average FPS, 1% low and stutters. Results go to PerfOverlay/Benchmark.txt.",
     default = false,
 ) {
     compatibleWith(GTASA_CLASSIC)
@@ -236,14 +226,78 @@ val benchmarkPatch = rawResourcePatch(
         default = 40,
         values = mapOf("Driving: 40 m/s, 144 km/h" to 40, "Fast: 80 m/s" to 80, "Walking pace: 10 m/s" to 10),
         title = "Speed",
-        description = "Faster asks more of the streaming; traffic and pedestrians keep up at driving speed.",
+        description = "Faster tests streaming harder.",
     )
     val delay by intOption(
         key = "delay",
         default = 15,
         title = "Start delay",
-        description = "Seconds after the game shows before the flight starts, so the save can finish loading.",
+        description = "Seconds before the flight starts.",
         validator = { v: Int? -> v != null && v in 1..600 },
     )
     execute { setPerfOverlay("Benchmark" to 1, "BenchmarkSpeed" to (speed ?: 40), "BenchmarkDelay" to (delay ?: 15)) }
+}
+
+@Suppress("unused")
+val limitAdjusterPatch = rawResourcePatch(
+    name = "Raise game limits",
+    description = "Open Limit Adjuster: raises the game's pools to PC \"unlimited\" sizes, so big map and vehicle mods don't crash.",
+    default = true,
+) {
+    compatibleWith(GTASA_CLASSIC)
+    dependsOn(modloaderPatch, modloaderLibrariesPatch)
+    execute { addMod("LimitAdjuster", "libIII.VC.SA.LimitAdjuster.so" to "libIII.VC.SA.LimitAdjuster.so") }
+}
+
+@Suppress("unused")
+val project2dfxPatch = rawResourcePatch(
+    name = "Add distant lights",
+    description = "Project2DFX: lamps and traffic lights visible to the horizon, longer view and draw distance. Costs FPS: the game and render threads are about 20% busier; lower the distances in SALodLights.ini for more FPS.",
+    default = true,
+) {
+    compatibleWith(GTASA_CLASSIC)
+    dependsOn(modloaderPatch, modloaderLibrariesPatch)
+    execute { addMod("Project2DFX", "libSALodLights.so" to "libSALodLights.so", "SALodLights.dat" to "SALodLights.dat") }
+}
+
+@Suppress("unused")
+val skygfxPatch = rawResourcePatch(
+    name = "Add PS2 graphics",
+    description = "SkyGFX: PS2 shaders, lighting, sun, colour filter and glow. Filter and glow need Effects on High.",
+    default = true,
+) {
+    compatibleWith(GTASA_CLASSIC)
+    dependsOn(modloaderPatch, modloaderLibrariesPatch)
+    execute { addMod("SkyGFX", "libskygfx.so" to "libskygfx.so") }
+}
+
+@Suppress("unused")
+val ps2TimecycPatch = rawResourcePatch(
+    name = "Use PS2 weather colours",
+    description = "PS2 1.03 time cycle (sky, light, fog, water colours) and seabed. Made for Add PS2 graphics.",
+    default = true,
+) {
+    compatibleWith(GTASA_CLASSIC)
+    dependsOn(modloaderPatch, modloaderLibrariesPatch)
+    execute {
+        addMod("PS2Timecyc", "timecyc.dat" to "PS2Timecyc/timecyc.dat", "data/maps/leveldes/seabed.ipl" to "PS2Timecyc/seabed.ipl")
+    }
+}
+
+@Suppress("unused")
+val projectPropsPatch = rawResourcePatch(
+    name = "Add extra map props",
+    description = "Project Props 4: thousands of props across the map. Downloads 90 MB while patching, so it needs internet. Needs Raise game limits.",
+    default = true,
+) {
+    compatibleWith(GTASA_CLASSIC)
+    dependsOn(modloaderPatch, modloaderLibrariesPatch, limitAdjusterPatch)
+    execute {
+        addMod("Project Props 4", "libProjectProps.so" to "libProjectProps.so")
+        for (line in String(bundled("ProjectProps.list"), Charsets.UTF_8).lines().filter { it.isNotBlank() }) {
+            val (blob, rel) = line.split(' ', limit = 2)
+            get("$PROJECT_PROPS/$rel", false).apply { parentFile.mkdirs() }
+                .writeBytes(gtade.patches.ProjectPropsData.modFile(rel, blob))
+        }
+    }
 }

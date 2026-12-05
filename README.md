@@ -87,7 +87,7 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 | [Add mod loader](#add-mod-loader) | Adds Mod Loader, a port of the PC modloader by thelink2012 (github.com/RAZORRZR0/modloader-android). Put mods in folders under Android/data/com.rockstargames.gtasa/files/modloader/: data files, models and textures (.dff, .txd, .col, .ifp, replacing the IMG archives' entries), text (.fxt, .gxt), main.scm and plugins (.so) load from there without touching the game's files. Its page in the game's Options turns mods on and off and sets their priority. |  |
 | [Raise CPU clocks for late frames](#raise-cpu-clocks-for-late-frames) | Puts the game thread and the render thread in an Android performance hint session (Android 13 and later) with the target frame time, so the system raises the CPU clocks when frames run late. The two threads take turns, so neither looks busy on its own and the governor otherwise keeps the clocks low. | • Target frame rate |
 | [Show performance overlay](#show-performance-overlay) | Shows an RTSS-style overlay over the game: FPS, frame time, 1% and 0.1% lows, a frame time graph, CPU load (whole game and main thread), CPU cluster clocks, RAM, battery charge, power draw and temperature, and the phone's thermal state. Its look and every line can be changed in Android/data/com.rockstargames.gtasa/files/modloader/PerfOverlay/PerfOverlay.ini. | • Position<br>• Text size<br>• Frame time graph<br>• CPU, RAM, battery and temperature |
-| [Speed up rendering](#speed-up-rendering) | Fixes the engine's biggest bottleneck. The game thread hands its drawing to a render thread through a command queue, but the render thread held the queue's lock while running every command, so the two threads took turns instead of working at the same time and woke each other with a system call per command. With the fix the render thread draws without the lock. On a Poco F6 with heavy mods, in the 2-minute benchmark flight: 41.7 to 59 FPS on average, 1% lows 19.6 to 31-35 FPS, and frames over 50 ms 62 to 2-7. Installs PerfOverlay in the mod loader's folder; FastRenderQueue = 0 in its PerfOverlay.ini turns the fix off. |  |
+| [Speed up rendering](#speed-up-rendering) | Lets the render thread draw without holding the command queue's lock. Benchmark: 41.7 to 59 FPS average, 1% low 19.6 to 31-35 FPS. |  |
 | [Unlock 60 FPS](#unlock-60-fps) | Keeps the game's frame limiter off, so it runs at up to 60 FPS. The game turns the limiter on by itself, for good, once it averages under 50 FPS for three minutes, which locks heavily modded games at 30 FPS. | • Frame limiter |
 
 </details>
@@ -232,12 +232,21 @@ For `com.rockstargames.gtasa` **2.11.311** (arm64), the full single APK (about 2
 
 | Patch | Default | What it does |
 |---|---|---|
-| **Add mod loader** | on | [Mod Loader for Android](https://github.com/RAZORRZR0/modloader-android), a port of thelink2012's PC modloader. Put each mod in its own folder under `Android/data/com.rockstargames.gtasa/files/modloader/`: data files (`.dat`, `.ide`, `.ipl`, merged like on PC), models, textures, collisions and animations (`.dff`, `.txd`, `.col`, `.ifp`, replacing IMG entries without touching the archives), text (`.fxt`, `.gxt`), `main.scm`, and plugins (`.so`). A **Mod Loader** page in the game's Options turns mods on and off and sets their priority. The patches below install PerfOverlay there. |
-| **Speed up rendering** | on | Fixes the engine's main bottleneck. The game thread hands its drawing to a render thread through a command queue, but the render thread held the queue's lock while running *every* command, so the two threads took turns instead of working at the same time, and each handover was a system call (37% of the render thread's time). With the fix, the render thread draws without the lock (the game thread only writes past what it has published, behind a memory barrier). Poco F6, heavy mods, benchmark flight: **41.7 → 59 FPS** average, 1% low 19.6 → 31–35, frames over 50 ms 62 → 2–7. `FastRenderQueue = 0` in `PerfOverlay.ini` turns it off. |
-| **Unlock 60 FPS** | on | The game turns its frame limiter (30 FPS) on by itself, for good, once it averages under 50 FPS for three minutes, which locks modded games at 30. This keeps it off. Option **Frame limiter**: *Off* (up to 60 FPS), *On* (30 FPS, cooler, longer battery) or *The game decides*. |
-| **Raise CPU clocks for late frames** | on | Puts the game and render threads in an Android performance hint session (Android 13+) with the target frame time, so the system raises the CPU clocks when frames run late. Option **Target frame rate**: 60, 45 or 30 FPS. |
-| **Show performance overlay** | off | An RTSS-style overlay: FPS, frame time, 1% and 0.1% lows, a frame time graph, CPU load (game and main thread), CPU cluster clocks, RAM, battery charge, power draw and temperature, thermal state. Options: **Position** (a corner), **Text size**, **Frame time graph**, **CPU, RAM, battery and temperature** lines. Colours, offsets, update rate and every line are in `PerfOverlay.ini`. |
-| **Add benchmark mode** | off | A repeatable stutter test at every start: the player flies from Grove Street to San Fierro (5 km), 0.6 m above the ground or roofs and through walls, while traffic and pedestrians spawn around them. The overlay shows the progress, then average FPS, 1% low, frames over 50 ms and the worst frame; each result is added to `files/modloader/PerfOverlay/Benchmark.txt`. Start it on foot. Options: **Speed** (10, 40 or 80 m/s), **Start delay**. Patch again without it to stop it. |
+| **Add mod loader** | on | [Mod Loader for Android](https://github.com/RAZORRZR0/modloader-android), a port of thelink2012's modloader. Mods go in folders under `files/modloader/`; Options → Mod Loader turns them on and off. |
+| **Speed up rendering** | on | The render thread draws without holding the command queue's lock. Benchmark flight: **41.7 → 59 FPS** average, 1% low 19.6 → 31–35. |
+| **Unlock 60 FPS** | on | Stops the game from locking itself to 30 FPS. Option: limiter off, on, or as unpatched. |
+| **Raise CPU clocks for late frames** | on | Android performance hint (13+): higher CPU clocks when frames run late. Option: target 60, 45 or 30 FPS. |
+| **Show performance overlay** | off | RTSS-style overlay: FPS, frame time, lows, graph, CPU, RAM, battery, temperature. Options: corner, size, graph, system lines. |
+| **Add benchmark mode** | off | At every start, flies from Grove Street to San Fierro and reports average FPS, 1% low and stutters (also in `PerfOverlay/Benchmark.txt`). Options: speed, delay. |
+| **Raise game limits** | on | [Open Limit Adjuster](https://github.com/RAZORRZR0/III.VC.SA.LimitAdjuster-Android): pools raised to PC `unlimited` sizes, so big mods don't crash. |
+| **Add distant lights** | on | [Project2DFX](https://github.com/RAZORRZR0/Project2DFX-Android): lights to the horizon, longer view and draw distance. **Costs FPS**: the game and render threads are about 20% busier; lower the distances in `SALodLights.ini` for more FPS. |
+| **Add PS2 graphics** | on | SkyGFX: PS2 shaders, lighting, sun, colour filter and glow (filter and glow need Effects on High). |
+| **Use PS2 weather colours** | on | PS2 1.03 time cycle and seabed. Made for **Add PS2 graphics**. |
+| **Add extra map props** | on | [Project Props 4](https://github.com/user-grinch/Project-Props): thousands of props. Downloads 90 MB while patching (needs internet), each file hash-checked. Needs **Raise game limits**. |
+
+Each mod goes into its own folder under `files/modloader/`, under the name its README suggests, so it replaces a copy
+installed by hand. No `.ini` is shipped for them: each plugin writes its own on the first start, and your edits to it
+survive re-patches.
 
 The four performance patches share one plugin, PerfOverlay (`files/modloader/PerfOverlay/`); each turns its own part on
 in `PerfOverlay.ini`. Its log is logcat tag `PerfOverlay`; the mod loader's is `files/modloader/modloader.log`.
@@ -250,6 +259,11 @@ in `PerfOverlay.ini`. Its log is logcat tag `PerfOverlay`; the mod loader's is `
 - **Mod Loader** (classic SA): the PC [modloader](https://github.com/thelink2012/modloader) by thelink2012 (MIT),
   ported in [modloader-android](https://github.com/RAZORRZR0/modloader-android). PerfOverlay, the render queue fix and
   the benchmark: RAZORRZR0.
+- **Classic SA mods** (ported to 2.11 by RAZORRZR0): Open Limit Adjuster by ThirteenAG and the
+  [GTAmodding](https://github.com/GTAmodding/III.VC.SA.LimitAdjuster) community (MIT);
+  [Project2DFX](https://github.com/ThirteenAG/III.VC.SA.IV.Project2DFX) by ThirteenAG (GPL-3.0); SkyGFX from aap's
+  [skygfx](https://github.com/aap/skygfx) and JuniorDjjr's SkyGfx Extended; the PS2 time cycle and seabed are from GTA:
+  San Andreas for PS2 1.03 (Rockstar Games), extracted by Kevin.
 - **AMD FidelityFX Super Resolution 1** (FSR in *Add PS2 graphics*): AMD, MIT license.
 - **SA:COOP** (*Add online co-op*): the original co-op mod and its animation packs by
   [Karimov-Akbar](https://github.com/Karimov-Akbar/sa-coop) (MIT); Definitive Edition port:
