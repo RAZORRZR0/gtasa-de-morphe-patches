@@ -1,3 +1,9 @@
+## [1.7.0-dev.1](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.6.1...v1.7.0-dev.1) (2026-12-05)
+
+### ✨ New Features
+
+* GTA: SA classic 2.11: mod loader and performance patches ([15d9c28](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/15d9c28978ce7c5f006b2244ba1dde091c070f4f))
+
 ## [1.6.1](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.6.0...v1.6.1) (2026-11-28)
 
 ### 🐛 Bug Fixes

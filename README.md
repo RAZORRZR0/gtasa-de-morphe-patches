@@ -43,7 +43,7 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 > Morphe Manager shows the patches as new: check your selection once before patching.
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.6.1](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/releases/tag/v1.6.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;13 patches total
+> **[v1.7.0-dev.1](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/releases/tag/v1.7.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;19 patches total
 <details open>
 <summary>📦 GTA: SA&nbsp;&nbsp;•&nbsp;&nbsp;10 patches</summary>
 <br>
@@ -67,6 +67,28 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 | [Fix prop physics](#fix-prop-physics) | Adds GTA Prop Fix, which restores the original game's physics for knocked-over props: lamp posts, traffic lights, signs, bins and hydrants fall and roll with world and car collision instead of DE's physics, and broken pieces land on the ground instead of falling through the map. |  |
 | [Load pak mods](#load-pak-mods) | Loads Unreal .pak mod files from Android/data/com.rockstargames.gtasa.de/paks/ when the game starts, above the game's own paks, so PC Definitive Edition pak mods work as-is. Copy the .pak files there and restart the game. |  |
 | [Play loading screen music](#play-loading-screen-music) | Plays one of the game's eight loading-screen themes while a save loads, like the PC SALoadingMusic mod. |  |
+
+</details>
+
+<details open>
+<summary>📦 GTA: SA (classic)&nbsp;&nbsp;•&nbsp;&nbsp;6 patches</summary>
+<br>
+
+**Package name:** `com.rockstargames.gtasa`
+
+**🎯 Supported versions:**
+
+| 2.11.311 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Add benchmark mode](#add-benchmark-mode) | Runs a repeatable stutter test at every start: shortly after the game shows, the player flies in a straight line from Grove Street to San Fierro (5 km), 0.6 m above the ground or the roofs below and through walls, while traffic and pedestrians spawn around them as when driving. The overlay shows the progress, then the average FPS, 1% low, frames over 50 ms and the worst frame; each result is also added to files/modloader/PerfOverlay/Benchmark.txt. Start it on foot. Patch again without it to stop it. | • Speed<br>• Start delay |
+| [Add mod loader](#add-mod-loader) | Adds Mod Loader, a port of the PC modloader by thelink2012 (github.com/RAZORRZR0/modloader-android). Put mods in folders under Android/data/com.rockstargames.gtasa/files/modloader/: data files, models and textures (.dff, .txd, .col, .ifp, replacing the IMG archives' entries), text (.fxt, .gxt), main.scm and plugins (.so) load from there without touching the game's files. Its page in the game's Options turns mods on and off and sets their priority. |  |
+| [Raise CPU clocks for late frames](#raise-cpu-clocks-for-late-frames) | Puts the game thread and the render thread in an Android performance hint session (Android 13 and later) with the target frame time, so the system raises the CPU clocks when frames run late. The two threads take turns, so neither looks busy on its own and the governor otherwise keeps the clocks low. | • Target frame rate |
+| [Show performance overlay](#show-performance-overlay) | Shows an RTSS-style overlay over the game: FPS, frame time, 1% and 0.1% lows, a frame time graph, CPU load (whole game and main thread), CPU cluster clocks, RAM, battery charge, power draw and temperature, and the phone's thermal state. Its look and every line can be changed in Android/data/com.rockstargames.gtasa/files/modloader/PerfOverlay/PerfOverlay.ini. | • Position<br>• Text size<br>• Frame time graph<br>• CPU, RAM, battery and temperature |
+| [Speed up rendering](#speed-up-rendering) | Fixes the engine's biggest bottleneck. The game thread hands its drawing to a render thread through a command queue, but the render thread held the queue's lock while running every command, so the two threads took turns instead of working at the same time and woke each other with a system call per command. With the fix the render thread draws without the lock. On a Poco F6 with heavy mods, in the 2-minute benchmark flight: 41.7 to 59 FPS on average, 1% lows 19.6 to 31-35 FPS, and frames over 50 ms 62 to 2-7. Installs PerfOverlay in the mod loader's folder; FastRenderQueue = 0 in its PerfOverlay.ini turns the fix off. |  |
+| [Unlock 60 FPS](#unlock-60-fps) | Keeps the game's frame limiter off, so it runs at up to 60 FPS. The game turns the limiter on by itself, for good, once it averages under 50 FPS for three minutes, which locks heavily modded games at 30 FPS. | • Frame limiter |
 
 </details>
 
