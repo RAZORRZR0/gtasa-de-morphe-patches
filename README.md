@@ -43,7 +43,7 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 > Morphe Manager shows the patches as new: check your selection once before patching.
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.7.0-dev.1](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/releases/tag/v1.7.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;19 patches total
+> **[v1.7.0-dev.2](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/releases/tag/v1.7.0-dev.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;24 patches total
 <details open>
 <summary>📦 GTA: SA&nbsp;&nbsp;•&nbsp;&nbsp;10 patches</summary>
 <br>
@@ -71,7 +71,7 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 </details>
 
 <details open>
-<summary>📦 GTA: SA (classic)&nbsp;&nbsp;•&nbsp;&nbsp;6 patches</summary>
+<summary>📦 GTA: SA (classic)&nbsp;&nbsp;•&nbsp;&nbsp;11 patches</summary>
 <br>
 
 **Package name:** `com.rockstargames.gtasa`
@@ -83,12 +83,17 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Add benchmark mode](#add-benchmark-mode) | Runs a repeatable stutter test at every start: shortly after the game shows, the player flies in a straight line from Grove Street to San Fierro (5 km), 0.6 m above the ground or the roofs below and through walls, while traffic and pedestrians spawn around them as when driving. The overlay shows the progress, then the average FPS, 1% low, frames over 50 ms and the worst frame; each result is also added to files/modloader/PerfOverlay/Benchmark.txt. Start it on foot. Patch again without it to stop it. | • Speed<br>• Start delay |
-| [Add mod loader](#add-mod-loader) | Adds Mod Loader, a port of the PC modloader by thelink2012 (github.com/RAZORRZR0/modloader-android). Put mods in folders under Android/data/com.rockstargames.gtasa/files/modloader/: data files, models and textures (.dff, .txd, .col, .ifp, replacing the IMG archives' entries), text (.fxt, .gxt), main.scm and plugins (.so) load from there without touching the game's files. Its page in the game's Options turns mods on and off and sets their priority. |  |
-| [Raise CPU clocks for late frames](#raise-cpu-clocks-for-late-frames) | Puts the game thread and the render thread in an Android performance hint session (Android 13 and later) with the target frame time, so the system raises the CPU clocks when frames run late. The two threads take turns, so neither looks busy on its own and the governor otherwise keeps the clocks low. | • Target frame rate |
-| [Show performance overlay](#show-performance-overlay) | Shows an RTSS-style overlay over the game: FPS, frame time, 1% and 0.1% lows, a frame time graph, CPU load (whole game and main thread), CPU cluster clocks, RAM, battery charge, power draw and temperature, and the phone's thermal state. Its look and every line can be changed in Android/data/com.rockstargames.gtasa/files/modloader/PerfOverlay/PerfOverlay.ini. | • Position<br>• Text size<br>• Frame time graph<br>• CPU, RAM, battery and temperature |
+| [Add PS2 graphics](#add-ps2-graphics) | SkyGFX: PS2 shaders, lighting, sun, colour filter and glow. Filter and glow need Effects on High. |  |
+| [Add benchmark mode](#add-benchmark-mode) | At every start, flies the player from Grove Street to San Fierro and shows average FPS, 1% low and stutters. Results go to PerfOverlay/Benchmark.txt. | • Speed<br>• Start delay |
+| [Add distant lights](#add-distant-lights) | Project2DFX: lamps and traffic lights visible to the horizon, longer view and draw distance. Costs FPS: the game and render threads are about 20% busier; lower the distances in SALodLights.ini for more FPS. |  |
+| [Add extra map props](#add-extra-map-props) | Project Props 4: thousands of props across the map. Downloads 90 MB while patching, so it needs internet. Needs Raise game limits. |  |
+| [Add mod loader](#add-mod-loader) | Mod Loader (port of thelink2012's modloader). Put mods in folders under Android/data/com.rockstargames.gtasa/files/modloader/; manage them in Options, Mod Loader. |  |
+| [Raise CPU clocks for late frames](#raise-cpu-clocks-for-late-frames) | Asks Android (13+) to raise CPU clocks when frames run late. | • Target frame rate |
+| [Raise game limits](#raise-game-limits) | Open Limit Adjuster: raises the game's pools to PC "unlimited" sizes, so big map and vehicle mods don't crash. |  |
+| [Show performance overlay](#show-performance-overlay) | RTSS-style overlay: FPS, frame time, lows, graph, CPU, RAM, battery, temperature. Edit PerfOverlay.ini to change it. | • Position<br>• Text size<br>• Frame time graph<br>• CPU, RAM, battery and temperature |
 | [Speed up rendering](#speed-up-rendering) | Lets the render thread draw without holding the command queue's lock. Benchmark: 41.7 to 59 FPS average, 1% low 19.6 to 31-35 FPS. |  |
-| [Unlock 60 FPS](#unlock-60-fps) | Keeps the game's frame limiter off, so it runs at up to 60 FPS. The game turns the limiter on by itself, for good, once it averages under 50 FPS for three minutes, which locks heavily modded games at 30 FPS. | • Frame limiter |
+| [Unlock 60 FPS](#unlock-60-fps) | Stops the game from locking itself to 30 FPS after a few minutes under 50 FPS. | • Frame limiter |
+| [Use PS2 weather colours](#use-ps2-weather-colours) | PS2 1.03 time cycle (sky, light, fog, water colours) and seabed. Made for Add PS2 graphics. |  |
 
 </details>
 

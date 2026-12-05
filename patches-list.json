@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.7.0-dev.1",
+  "version": "1.7.0-dev.2",
   "patches": [
     {
       "name": "Add CLEO script support",
@@ -57,8 +57,35 @@
       "options": []
     },
     {
+      "name": "Add PS2 graphics",
+      "description": "SkyGFX: PS2 shaders, lighting, sun, colour filter and glow. Filter and glow need Effects on High.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.rockstargames.gtasa",
+          "name": "GTA: SA (classic)",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1B1B1B",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.11.311",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Add benchmark mode",
-      "description": "Runs a repeatable stutter test at every start: shortly after the game shows, the player flies in a straight line from Grove Street to San Fierro (5 km), 0.6 m above the ground or the roofs below and through walls, while traffic and pedestrians spawn around them as when driving. The overlay shows the progress, then the average FPS, 1% low, frames over 50 ms and the worst frame; each result is also added to files/modloader/PerfOverlay/Benchmark.txt. Start it on foot. Patch again without it to stop it.",
+      "description": "At every start, flies the player from Grove Street to San Fierro and shows average FPS, 1% low and stutters. Results go to PerfOverlay/Benchmark.txt.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -85,7 +112,7 @@
         {
           "key": "speed",
           "title": "Speed",
-          "description": "Faster asks more of the streaming; traffic and pedestrians keep up at driving speed.",
+          "description": "Faster tests streaming harder.",
           "required": false,
           "type": "kotlin.Int",
           "default": 40,
@@ -98,7 +125,7 @@
         {
           "key": "delay",
           "title": "Start delay",
-          "description": "Seconds after the game shows before the flight starts, so the save can finish loading.",
+          "description": "Seconds before the flight starts.",
           "required": false,
           "type": "kotlin.Int",
           "default": 15,
@@ -161,6 +188,33 @@
       "options": []
     },
     {
+      "name": "Add distant lights",
+      "description": "Project2DFX: lamps and traffic lights visible to the horizon, longer view and draw distance. Costs FPS: the game and render threads are about 20% busier; lower the distances in SALodLights.ini for more FPS.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.rockstargames.gtasa",
+          "name": "GTA: SA (classic)",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1B1B1B",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.11.311",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Add extra map props",
       "description": "Adds about 16,000 map props from Project Props 4 by user-grinch. Downloads the placements from github.com/user-grinch/Project-Props while patching, so it needs internet.",
       "default": true,
@@ -188,8 +242,35 @@
       "options": []
     },
     {
+      "name": "Add extra map props",
+      "description": "Project Props 4: thousands of props across the map. Downloads 90 MB while patching, so it needs internet. Needs Raise game limits.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.rockstargames.gtasa",
+          "name": "GTA: SA (classic)",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1B1B1B",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.11.311",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Add mod loader",
-      "description": "Adds Mod Loader, a port of the PC modloader by thelink2012 (github.com/RAZORRZR0/modloader-android). Put mods in folders under Android/data/com.rockstargames.gtasa/files/modloader/: data files, models and textures (.dff, .txd, .col, .ifp, replacing the IMG archives' entries), text (.fxt, .gxt), main.scm and plugins (.so) load from there without touching the game's files. Its page in the game's Options turns mods on and off and sets their priority.",
+      "description": "Mod Loader (port of thelink2012's modloader). Put mods in folders under Android/data/com.rockstargames.gtasa/files/modloader/; manage them in Options, Mod Loader.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -432,7 +513,7 @@
     },
     {
       "name": "Raise CPU clocks for late frames",
-      "description": "Puts the game thread and the render thread in an Android performance hint session (Android 13 and later) with the target frame time, so the system raises the CPU clocks when frames run late. The two threads take turns, so neither looks busy on its own and the governor otherwise keeps the clocks low.",
+      "description": "Asks Android (13+) to raise CPU clocks when frames run late.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -459,7 +540,7 @@
         {
           "key": "targetFps",
           "title": "Target frame rate",
-          "description": "The frame time the system is asked to keep. The overlay also colours its numbers against it.",
+          "description": "The frame rate to hold; the overlay colours its numbers against it.",
           "required": false,
           "type": "kotlin.Int",
           "default": 60,
@@ -472,8 +553,35 @@
       ]
     },
     {
+      "name": "Raise game limits",
+      "description": "Open Limit Adjuster: raises the game's pools to PC \"unlimited\" sizes, so big map and vehicle mods don't crash.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.rockstargames.gtasa",
+          "name": "GTA: SA (classic)",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1B1B1B",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.11.311",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Show performance overlay",
-      "description": "Shows an RTSS-style overlay over the game: FPS, frame time, 1% and 0.1% lows, a frame time graph, CPU load (whole game and main thread), CPU cluster clocks, RAM, battery charge, power draw and temperature, and the phone's thermal state. Its look and every line can be changed in Android/data/com.rockstargames.gtasa/files/modloader/PerfOverlay/PerfOverlay.ini.",
+      "description": "RTSS-style overlay: FPS, frame time, lows, graph, CPU, RAM, battery, temperature. Edit PerfOverlay.ini to change it.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -536,7 +644,7 @@
         {
           "key": "system",
           "title": "CPU, RAM, battery and temperature",
-          "description": "The lines under the frame rate. Off leaves only FPS, frame time and lows.",
+          "description": "Off shows only FPS, frame time and lows.",
           "required": false,
           "type": "kotlin.Boolean",
           "default": true,
@@ -546,7 +654,7 @@
     },
     {
       "name": "Speed up rendering",
-      "description": "Fixes the engine's biggest bottleneck. The game thread hands its drawing to a render thread through a command queue, but the render thread held the queue's lock while running every command, so the two threads took turns instead of working at the same time and woke each other with a system call per command. With the fix the render thread draws without the lock. On a Poco F6 with heavy mods, in the 2-minute benchmark flight: 41.7 to 59 FPS on average, 1% lows 19.6 to 31-35 FPS, and frames over 50 ms 62 to 2-7. Installs PerfOverlay in the mod loader's folder; FastRenderQueue = 0 in its PerfOverlay.ini turns the fix off.",
+      "description": "Lets the render thread draw without holding the command queue's lock. Benchmark: 41.7 to 59 FPS average, 1% low 19.6 to 31-35 FPS.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -573,7 +681,7 @@
     },
     {
       "name": "Unlock 60 FPS",
-      "description": "Keeps the game's frame limiter off, so it runs at up to 60 FPS. The game turns the limiter on by itself, for good, once it averages under 50 FPS for three minutes, which locks heavily modded games at 30 FPS.",
+      "description": "Stops the game from locking itself to 30 FPS after a few minutes under 50 FPS.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -600,7 +708,7 @@
         {
           "key": "frameLimiter",
           "title": "Frame limiter",
-          "description": "Off runs at up to 60 FPS. On keeps 30 FPS. The game decides is the unpatched behaviour.",
+          "description": "Off: up to 60 FPS. On: 30 FPS. The game decides: as unpatched.",
           "required": false,
           "type": "kotlin.Int",
           "default": 0,
@@ -611,6 +719,33 @@
           }
         }
       ]
+    },
+    {
+      "name": "Use PS2 weather colours",
+      "description": "PS2 1.03 time cycle (sky, light, fog, water colours) and seabed. Made for Add PS2 graphics.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.rockstargames.gtasa",
+          "name": "GTA: SA (classic)",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1B1B1B",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.11.311",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
     }
   ]
 }

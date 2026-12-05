@@ -1,3 +1,9 @@
+## [1.7.0-dev.2](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.7.0-dev.1...v1.7.0-dev.2) (2026-12-05)
+
+### ✨ New Features
+
+* GTA: SA classic 2.11: limit adjuster, distant lights, PS2 graphics and timecyc, map props ([946e7e0](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/946e7e038db9d23700595d6c3515e30bf80c1fbd))
+
 ## [1.7.0-dev.1](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.6.1...v1.7.0-dev.1) (2026-12-05)
 
 ### ✨ New Features
