@@ -1,6 +1,7 @@
 package gtade.patches
 
 import app.morphe.patcher.patch.PatchException
+import java.io.File
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.InetAddress
@@ -9,8 +10,13 @@ import java.net.Socket
 import java.net.URL
 import java.net.URLEncoder
 import java.net.UnknownHostException
+import java.security.KeyStore
+import java.security.cert.CertificateFactory
+import javax.net.ssl.HttpsURLConnection
+import javax.net.ssl.SSLContext
 import javax.net.ssl.SSLSocket
 import javax.net.ssl.SSLSocketFactory
+import javax.net.ssl.TrustManagerFactory
 
 /**
  * Builds ProjectPropsDE.dat like the mod repo's mods/projectpropsde/build_props.py, on the device while patching:
@@ -22,6 +28,7 @@ internal object ProjectPropsData {
     private const val HOST = "raw.githubusercontent.com"
     private const val PATH = "/user-grinch/Project-Props/$COMMIT/modloader/Project%20Props%204/Project%20Props%204/"
     private const val BASE = "https://$HOST$PATH"
+    private val CA_DIRS = listOf("/apex/com.android.conscrypt/cacerts", "/system/etc/security/cacerts")
     private val IPV4 = Regex(""""data"\s*:\s*"(\d{1,3}(?:\.\d{1,3}){3})"""")
     private val LOADERS = listOf("Stock Props", "Community Maps")  // the mod's default set, in its loader.txt order
     private val NUM = Regex("""[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?""")
@@ -89,6 +96,23 @@ internal object ProjectPropsData {
         return out
     }
 
+    /**
+     * TLS that trusts Android's own CA certificates. Morphe Manager 2.10+ patches in a JVM that ships none ("the
+     * trustAnchors parameter must be non-empty"), so every HTTPS download failed; the system's are readable by any app.
+     * Off Android (the desktop CLI) neither folder exists and the JVM's own certificates are used.
+     */
+    private val tls: SSLSocketFactory by lazy {
+        val pem = Regex("-----BEGIN CERTIFICATE-----[A-Za-z0-9+/=\\s]+-----END CERTIFICATE-----")
+        val x509 = CertificateFactory.getInstance("X.509")
+        val store = KeyStore.getInstance(KeyStore.getDefaultType()).apply { load(null) }
+        for (dir in CA_DIRS) File(dir).listFiles()?.forEach { f ->
+            runCatching { pem.find(f.readText())?.let { store.setCertificateEntry(f.name, x509.generateCertificate(it.value.byteInputStream())) } }
+        }
+        if (store.size() == 0) return@lazy SSLSocketFactory.getDefault() as SSLSocketFactory
+        val trust = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm()).apply { init(store) }
+        SSLContext.getInstance("TLS").apply { init(null, trust.trustManagers, null) }.socketFactory
+    }
+
     private var hostIp: String? = null  // set once HOST failed to resolve; later files go straight to it
 
     private fun download(path: String): String = String(downloadBytes(path), Charsets.UTF_8)
@@ -126,6 +150,7 @@ internal object ProjectPropsData {
 
     private fun fetch(url: URL, accept: String? = null): ByteArray {
         val c = url.openConnection() as HttpURLConnection
+        (c as? HttpsURLConnection)?.sslSocketFactory = tls
         c.connectTimeout = 15000
         c.readTimeout = 30000
         accept?.let { c.setRequestProperty("Accept", it) }
@@ -150,7 +175,7 @@ internal object ProjectPropsData {
         val raw = Socket()
         raw.connect(InetSocketAddress(InetAddress.getByAddress(HOST, InetAddress.getByName(ip).address), 443), 15000)
         raw.soTimeout = 30000
-        val tls = (SSLSocketFactory.getDefault() as SSLSocketFactory).createSocket(raw, HOST, 443, true) as SSLSocket
+        val tls = tls.createSocket(raw, HOST, 443, true) as SSLSocket
         tls.use { s ->
             s.sslParameters = s.sslParameters.apply { endpointIdentificationAlgorithm = "HTTPS" }
             // HTTP/1.0 so the body is never chunked: it is everything after the headers
