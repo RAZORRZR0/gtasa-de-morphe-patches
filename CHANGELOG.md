@@ -1,3 +1,9 @@
+## [1.7.0-dev.4](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.7.0-dev.3...v1.7.0-dev.4) (2026-12-05)
+
+### 🐛 Bug Fixes
+
+* GTA: CTW: patched split installs no longer fail with "Failed to extract native libraries" ([d07de6e](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/d07de6ef16184891adb3dd83695b811328e05589))
+
 ## [1.7.0-dev.3](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.7.0-dev.2...v1.7.0-dev.3) (2026-12-05)
 
 ### 🐛 Bug Fixes
