@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-05T23:28:56",
-  "description": "## [1.7.0-dev.2](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.7.0-dev.1...v1.7.0-dev.2) (2026-12-05)\n\n### ✨ New Features\n\n* GTA: SA classic 2.11: limit adjuster, distant lights, PS2 graphics and timecyc, map props ([946e7e0](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/946e7e038db9d23700595d6c3515e30bf80c1fbd))",
-  "download_url": "https://github.com/RAZORRZR0/gtasa-de-morphe-patches/releases/download/v1.7.0-dev.2/patches-1.7.0-dev.2.mpp",
+  "created_at": "2026-12-05T23:39:16",
+  "description": "## [1.7.0-dev.3](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.7.0-dev.2...v1.7.0-dev.3) (2026-12-05)\n\n### 🐛 Bug Fixes\n\n* GTA: SA: Add extra map props: downloads work on Morphe Manager 2.10+ ([788b759](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/788b759d26fc48d10983e9f175a3607a0bd50807))",
+  "download_url": "https://github.com/RAZORRZR0/gtasa-de-morphe-patches/releases/download/v1.7.0-dev.3/patches-1.7.0-dev.3.mpp",
   "signature_download_url": "",
-  "version": "1.7.0-dev.2"
+  "version": "1.7.0-dev.3"
 }

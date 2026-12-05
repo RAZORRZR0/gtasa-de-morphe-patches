@@ -1,3 +1,9 @@
+## [1.7.0-dev.3](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.7.0-dev.2...v1.7.0-dev.3) (2026-12-05)
+
+### 🐛 Bug Fixes
+
+* GTA: SA: Add extra map props: downloads work on Morphe Manager 2.10+ ([788b759](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/788b759d26fc48d10983e9f175a3607a0bd50807))
+
 ## [1.7.0-dev.2](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.7.0-dev.1...v1.7.0-dev.2) (2026-12-05)
 
 ### ✨ New Features
