@@ -540,7 +540,7 @@
         {
           "key": "targetFps",
           "title": "Target frame rate",
-          "description": "The frame rate to hold; the overlay colours its numbers against it.",
+          "description": "The frame rate to hold.",
           "required": false,
           "type": "kotlin.Int",
           "default": 60,
@@ -654,7 +654,7 @@
     },
     {
       "name": "Speed up rendering",
-      "description": "Lets the render thread draw without holding the command queue's lock. Benchmark: 41.7 to 59 FPS average, 1% low 19.6 to 31-35 FPS.",
+      "description": "Lock-free render queue and no redundant eglMakeCurrent. Benchmark: 41.7 to 68.8 FPS average.",
       "default": true,
       "category": null,
       "compatiblePackages": [

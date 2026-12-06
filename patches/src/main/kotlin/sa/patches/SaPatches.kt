@@ -37,6 +37,7 @@ private const val START_MODLOADER = "Lgtade/boot/Boot;->startModloader()V"
 // Boot copies assets/gtade/files/ to Android/data/com.rockstargames.gtasa/files/, where the mod loader reads its mods.
 private const val MODS = "assets/gtade/files/modloader"
 private const val PERF_OVERLAY = "$MODS/PerfOverlay"
+private const val PERF_BOOST = "$MODS/PerfBoost"
 private const val PROJECT_PROPS = "$MODS/Project Props 4"
 
 // gtade.boot.Boot.SET_BY_PATCH: on lines with it, a re-patch writes the patch's value over the user's.
@@ -95,42 +96,54 @@ private fun ResourcePatchContext.addMod(folder: String, vararg files: Pair<Strin
     for ((name, res) in files) get("$MODS/$folder/$name", false).apply { parentFile.mkdirs() }.writeBytes(bundled(res))
 }
 
-/** Sets [key] in PerfOverlay.ini to [value], marked so a later re-patch sets it again. */
-private fun ResourcePatchContext.setPerfOverlay(vararg values: Pair<String, Any>) {
-    val file = get("$PERF_OVERLAY/PerfOverlay.ini", false)
+/** Sets each key in [path] (an ini) to its value, marked so a later re-patch sets it again. */
+private fun ResourcePatchContext.setIni(path: String, vararg values: Pair<String, Any>) {
+    val file = get(path, false)
     var ini = file.readText()
     for ((key, value) in values) {
         val line = Regex("(?m)^$key *=.*$")
-        if (!line.containsMatchIn(ini)) throw PatchException("PerfOverlay.ini has no $key")
+        if (!line.containsMatchIn(ini)) throw PatchException("${file.name} has no $key")
         ini = ini.replace(line, "$key = $value $SET_BY_PATCH")
     }
     file.writeText(ini)
 }
+private fun ResourcePatchContext.setPerfOverlay(vararg values: Pair<String, Any>) = setIni("$PERF_OVERLAY/PerfOverlay.ini", *values)
+private fun ResourcePatchContext.setPerfBoost(vararg values: Pair<String, Any>) = setIni("$PERF_BOOST/PerfBoost.ini", *values)
 
 /**
- * PerfOverlay (sa211/git/PerfOverlay-Android) carries the engine fixes, the overlay and the benchmark; it is
- * installed when any patch below is selected, with everything off, and each patch turns its own part on.
+ * PerfBoost (sa211/git/PerfBoost-Android) carries the engine and system tweaks, PerfOverlay (sa211/git/PerfOverlay-Android)
+ * the overlay and the benchmark. Each is installed when a patch below needs it, with everything off, and each patch
+ * turns its own part on.
  */
+private val perfBoostPatch = rawResourcePatch {
+    dependsOn(modloaderLibrariesPatch)  // after its delete("assets/gtade/")
+    execute {
+        get("$PERF_BOOST/libPerfBoost.so", false).apply { parentFile.mkdirs() }.writeBytes(bundled("libPerfBoost.so"))
+        get("$PERF_BOOST/PerfBoost.ini", false).writeBytes(bundled("PerfBoost.ini"))
+        setPerfBoost(
+            "FastRenderQueue" to 0, "FrameLimiter" to -1, "PerformanceHint" to 0, "MaxFps" to 0, "PinThreads" to 0,
+        )
+    }
+}
+
 private val perfOverlayPatch = rawResourcePatch {
     dependsOn(modloaderLibrariesPatch)  // after its delete("assets/gtade/")
     execute {
         get("$PERF_OVERLAY/libPerfOverlay.so", false).apply { parentFile.mkdirs() }.writeBytes(bundled("libPerfOverlay.so"))
         get("$PERF_OVERLAY/PerfOverlay.ini", false).writeBytes(bundled("PerfOverlay.ini"))
-        setPerfOverlay(
-            "ShowOverlay" to 0, "FastRenderQueue" to 0, "FrameLimiter" to -1, "PerformanceHint" to 0, "Benchmark" to 0,
-        )
+        setPerfOverlay("ShowOverlay" to 0, "Benchmark" to 0)
     }
 }
 
 @Suppress("unused")
 val fastRenderQueuePatch = rawResourcePatch(
     name = "Speed up rendering",
-    description = "Lets the render thread draw without holding the command queue's lock. Benchmark: 41.7 to 59 FPS average, 1% low 19.6 to 31-35 FPS.",
+    description = "Lock-free render queue and no redundant eglMakeCurrent. Benchmark: 41.7 to 68.8 FPS average.",
     default = true,
 ) {
     compatibleWith(GTASA_CLASSIC)
-    dependsOn(modloaderPatch, perfOverlayPatch)
-    execute { setPerfOverlay("FastRenderQueue" to 1) }
+    dependsOn(modloaderPatch, perfBoostPatch)
+    execute { setPerfBoost("FastRenderQueue" to 1) }
 }
 
 @Suppress("unused")
@@ -140,7 +153,7 @@ val frameRatePatch = rawResourcePatch(
     default = true,
 ) {
     compatibleWith(GTASA_CLASSIC)
-    dependsOn(modloaderPatch, perfOverlayPatch)
+    dependsOn(modloaderPatch, perfBoostPatch)
     val limit by intOption(
         key = "frameLimiter",
         default = 0,
@@ -148,7 +161,7 @@ val frameRatePatch = rawResourcePatch(
         title = "Frame limiter",
         description = "Off: up to 60 FPS. On: 30 FPS. The game decides: as unpatched.",
     )
-    execute { setPerfOverlay("FrameLimiter" to (limit ?: 0)) }
+    execute { setPerfBoost("FrameLimiter" to (limit ?: 0)) }
 }
 
 @Suppress("unused")
@@ -158,15 +171,15 @@ val performanceHintPatch = rawResourcePatch(
     default = true,
 ) {
     compatibleWith(GTASA_CLASSIC)
-    dependsOn(modloaderPatch, perfOverlayPatch)
+    dependsOn(modloaderPatch, perfBoostPatch)
     val target by intOption(
         key = "targetFps",
         default = 60,
         values = mapOf("60 FPS" to 60, "45 FPS" to 45, "30 FPS" to 30),
         title = "Target frame rate",
-        description = "The frame rate to hold; the overlay colours its numbers against it.",
+        description = "The frame rate to hold.",
     )
-    execute { setPerfOverlay("PerformanceHint" to 1, "TargetFps" to (target ?: 60)) }
+    execute { setPerfBoost("PerformanceHint" to 1, "TargetFps" to (target ?: 60)) }
 }
 
 @Suppress("unused")

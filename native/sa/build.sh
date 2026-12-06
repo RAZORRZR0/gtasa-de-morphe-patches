@@ -3,6 +3,7 @@
 # (patches/src/main/resources/sa/). Their sources are their own repos (defaults under ../../../../../sa211/):
 #   MODLOADER      github.com/RAZORRZR0/modloader-android                 (git/modloader-android)
 #   PERFOVERLAY    PerfOverlay-Android                                    (git/PerfOverlay-Android)
+#   PERFBOOST      PerfBoost-Android                                      (git/PerfBoost-Android)
 #   LIMITADJUSTER  github.com/RAZORRZR0/III.VC.SA.LimitAdjuster-Android   (git/III.VC.SA.LimitAdjuster-Android)
 #   PROJECT2DFX    Project2DFX-Android                                    (git/Project2DFX-Android)
 #   SKYGFX         skygfx-android                                         (skygfx-android)
@@ -14,6 +15,7 @@ OUT="$HERE/../../patches/src/main/resources/sa"
 ROOT="$HERE/../../../../.."
 MODLOADER="${MODLOADER:-$ROOT/sa211/git/modloader-android}"
 PERFOVERLAY="${PERFOVERLAY:-$ROOT/sa211/git/PerfOverlay-Android}"
+PERFBOOST="${PERFBOOST:-$ROOT/sa211/git/PerfBoost-Android}"
 mkdir -p "$OUT/modloader"
 
 echo "== modloader ($MODLOADER)"
@@ -21,17 +23,21 @@ echo "== modloader ($MODLOADER)"
 rm -f "$OUT"/modloader/*.so
 cp "$MODLOADER"/build/libmodloader.so "$MODLOADER"/build/libstd.*.so "$MODLOADER"/build/libshadowhook_nothing.so "$OUT/modloader/"
 
-echo "== PerfOverlay ($PERFOVERLAY)"
-(cd "$PERFOVERLAY" && ML="$MODLOADER" ./build.sh)
-cp "$PERFOVERLAY/build/libPerfOverlay.so" "$OUT/"
-# Its default settings, as the plugin writes them when there is no ini (kDefaultIni in src/main.cpp)
-python3 - "$PERFOVERLAY/src/main.cpp" "$OUT/PerfOverlay.ini" <<'PY'
+plugin() {  # plugin <repo> <name>: builds lib<name>.so and its default <name>.ini
+    echo "== $2 ($1)"
+    (cd "$1" && ML="$MODLOADER" ./build.sh)
+    cp "$1/build/lib$2.so" "$OUT/"
+    # Its default settings, as the plugin writes them when there is no ini (kDefaultIni in src/main.cpp)
+    python3 - "$1/src/main.cpp" "$OUT/$2.ini" <<'PY'
 import re, sys
 src = open(sys.argv[1]).read()
 body = re.search(r'kDefaultIni\s*=\s*(.*?);\n', src, re.S).group(1)
 text = "".join(bytes(m, "utf-8").decode("unicode_escape") for m in re.findall(r'"((?:[^"\\]|\\.)*)"', body))
 open(sys.argv[2], "w").write(text)
 PY
+}
+plugin "$PERFOVERLAY" PerfOverlay
+plugin "$PERFBOOST" PerfBoost
 # The other mods, each built from its last commit (uncommitted work in a checkout stays out of the patches)
 NDK="${ANDROID_NDK:-$HOME/Library/Android/sdk/ndk/27.3.13750724}"
 TMP="$(mktemp -d)"

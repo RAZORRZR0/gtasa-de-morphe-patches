@@ -91,7 +91,7 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 | [Raise CPU clocks for late frames](#raise-cpu-clocks-for-late-frames) | Asks Android (13+) to raise CPU clocks when frames run late. | • Target frame rate |
 | [Raise game limits](#raise-game-limits) | Open Limit Adjuster: raises the game's pools to PC "unlimited" sizes, so big map and vehicle mods don't crash. |  |
 | [Show performance overlay](#show-performance-overlay) | RTSS-style overlay: FPS, frame time, lows, graph, CPU, RAM, battery, temperature. Edit PerfOverlay.ini to change it. | • Position<br>• Text size<br>• Frame time graph<br>• CPU, RAM, battery and temperature |
-| [Speed up rendering](#speed-up-rendering) | Lets the render thread draw without holding the command queue's lock. Benchmark: 41.7 to 59 FPS average, 1% low 19.6 to 31-35 FPS. |  |
+| [Speed up rendering](#speed-up-rendering) | Lock-free render queue and no redundant eglMakeCurrent. Benchmark: 41.7 to 68.8 FPS average. |  |
 | [Unlock 60 FPS](#unlock-60-fps) | Stops the game from locking itself to 30 FPS after a few minutes under 50 FPS. | • Frame limiter |
 | [Use PS2 weather colours](#use-ps2-weather-colours) | PS2 1.03 time cycle (sky, light, fog, water colours) and seabed. Made for Add PS2 graphics. |  |
 
@@ -238,7 +238,7 @@ For `com.rockstargames.gtasa` **2.11.311** (arm64), the full single APK (about 2
 | Patch | Default | What it does |
 |---|---|---|
 | **Add mod loader** | on | [Mod Loader for Android](https://github.com/RAZORRZR0/modloader-android), a port of thelink2012's modloader. Mods go in folders under `files/modloader/`; Options → Mod Loader turns them on and off. |
-| **Speed up rendering** | on | The render thread draws without holding the command queue's lock. Benchmark flight: **41.7 → 59 FPS** average, 1% low 19.6 → 31–35. |
+| **Speed up rendering** | on | The render queue runs without a lock, and the render thread skips `eglMakeCurrent` when its context is already current (the driver submits GPU work on each call). Benchmark flight: **41.7 → 68.8 FPS** average, frames over 50 ms 62 → 13. |
 | **Unlock 60 FPS** | on | Stops the game from locking itself to 30 FPS. Option: limiter off, on, or as unpatched. |
 | **Raise CPU clocks for late frames** | on | Android performance hint (13+): higher CPU clocks when frames run late. Option: target 60, 45 or 30 FPS. |
 | **Show performance overlay** | off | RTSS-style overlay: FPS, frame time, lows, graph, CPU, RAM, battery, temperature. Options: corner, size, graph, system lines. |
@@ -253,8 +253,10 @@ Each mod goes into its own folder under `files/modloader/`, under the name its R
 installed by hand. No `.ini` is shipped for them: each plugin writes its own on the first start, and your edits to it
 survive re-patches.
 
-The four performance patches share one plugin, PerfOverlay (`files/modloader/PerfOverlay/`); each turns its own part on
-in `PerfOverlay.ini`. Its log is logcat tag `PerfOverlay`; the mod loader's is `files/modloader/modloader.log`.
+The performance patches use two plugins: PerfBoost (`files/modloader/PerfBoost/`) for *Speed up rendering*, *Unlock 60
+FPS* and *Raise CPU clocks for late frames*, and PerfOverlay (`files/modloader/PerfOverlay/`) for the overlay and the
+benchmark. Each patch turns its own part on in `PerfBoost.ini` or `PerfOverlay.ini`. Their logs are logcat tags
+`PerfBoost` and `PerfOverlay`; the mod loader's is `files/modloader/modloader.log`.
 
 ## Credits
 
@@ -262,8 +264,8 @@ in `PerfOverlay.ini`. Its log is logcat tag `PerfOverlay`; the mod loader's is `
 - **Project Props 4**: [user-grinch](https://github.com/user-grinch/Project-Props).
 - **AML** (Android Mod Loader): RusJJ.
 - **Mod Loader** (classic SA): the PC [modloader](https://github.com/thelink2012/modloader) by thelink2012 (MIT),
-  ported in [modloader-android](https://github.com/RAZORRZR0/modloader-android). PerfOverlay, the render queue fix and
-  the benchmark: RAZORRZR0.
+  ported in [modloader-android](https://github.com/RAZORRZR0/modloader-android). PerfOverlay, PerfBoost (the render queue
+  fix) and the benchmark: RAZORRZR0.
 - **Classic SA mods** (ported to 2.11 by RAZORRZR0): Open Limit Adjuster by ThirteenAG and the
   [GTAmodding](https://github.com/GTAmodding/III.VC.SA.LimitAdjuster) community (MIT);
   [Project2DFX](https://github.com/ThirteenAG/III.VC.SA.IV.Project2DFX) by ThirteenAG (GPL-3.0); SkyGFX from aap's
@@ -311,7 +313,7 @@ in `PerfOverlay.ini`. Its log is logcat tag `PerfOverlay`; the mod loader's is `
   to `Android/data/com.rockstargames.gtasa/files/` before loading `libmodloader.so`. An `.ini` line ending in
   `; set by the patch` takes the patch's value at every re-patch. The plugins find the game's code by `libGame.so`'s
   exported symbols and by instruction patterns, never by address. Sources: `native/sa/build.sh` builds them from
-  modloader-android and PerfOverlay-Android; patches in `patches/src/main/kotlin/sa/`.
+  modloader-android, PerfOverlay-Android and PerfBoost-Android; patches in `patches/src/main/kotlin/sa/`.
 
 ## Build
 
@@ -319,8 +321,8 @@ in `PerfOverlay.ini`. Its log is logcat tag `PerfOverlay`; the mod loader's is `
 ./sync-mods.sh <path to GTASA-DE-Android-ModLoader> <path to sa-coop-de>
 # after loader/build_aml_arm64.sh and mods/build.sh in the first, android/build.sh in the second
 native/ctw/build.sh   # Chinatown Wars mods -> patches/src/main/resources/ctw/
-native/sa/build.sh    # classic SA: modloader and PerfOverlay -> patches/src/main/resources/sa/
-                      # (MODLOADER=<modloader-android> PERFOVERLAY=<PerfOverlay-Android>)
+native/sa/build.sh    # classic SA: modloader, PerfOverlay and PerfBoost -> patches/src/main/resources/sa/
+                      # (MODLOADER=<modloader-android> PERFOVERLAY=<PerfOverlay-Android> PERFBOOST=<PerfBoost-Android>)
 GITHUB_ACTOR=<user> GITHUB_TOKEN=<token with read:packages> ./gradlew buildAndroid
 # -> patches/build/libs/patches-<version>.mpp
 ```
@@ -331,5 +333,5 @@ Test on a PC with [Morphe Desktop](https://github.com/MorpheApp/morphe-desktop):
 ## License
 
 GPLv3 (see `LICENSE`). Bundled: AML (RusJJ, MIT), AMD FSR 1 shaders (MIT), the mods from the mod loader repo (MIT), and
-for classic SA, modloader-android (MIT) and PerfOverlay (MIT).
+for classic SA, modloader-android (MIT), PerfOverlay (MIT) and PerfBoost (MIT).
 No game files, game art or music are bundled.
