@@ -43,7 +43,7 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 > Morphe Manager shows the patches as new: check your selection once before patching.
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.7.0-dev.4](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/releases/tag/v1.7.0-dev.4)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;24 patches total
+> **[v1.7.0-dev.5](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/releases/tag/v1.7.0-dev.5)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;25 patches total
 <details open>
 <summary>📦 GTA: SA&nbsp;&nbsp;•&nbsp;&nbsp;10 patches</summary>
 <br>
@@ -71,7 +71,7 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 </details>
 
 <details open>
-<summary>📦 GTA: SA (classic)&nbsp;&nbsp;•&nbsp;&nbsp;11 patches</summary>
+<summary>📦 GTA: SA (classic)&nbsp;&nbsp;•&nbsp;&nbsp;12 patches</summary>
 <br>
 
 **Package name:** `com.rockstargames.gtasa`
@@ -83,6 +83,7 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
+| [Add CLEO script support](#add-cleo-script-support) | CLEO Android ported to 2.11: runs .csa and .csi scripts from modloader/CLEO/, with the swipe-down CLEO menu. Adds the car spawner and cheats menu scripts. |  |
 | [Add PS2 graphics](#add-ps2-graphics) | SkyGFX: PS2 shaders, lighting, sun, colour filter and glow. Filter and glow need Effects on High. |  |
 | [Add benchmark mode](#add-benchmark-mode) | At every start, flies the player from Grove Street to San Fierro and shows average FPS, 1% low and stutters. Results go to PerfOverlay/Benchmark.txt. | • Speed<br>• Start delay |
 | [Add distant lights](#add-distant-lights) | Project2DFX: lamps and traffic lights visible to the horizon, longer view and draw distance. Costs FPS: the game and render threads are about 20% busier; lower the distances in SALodLights.ini for more FPS. |  |

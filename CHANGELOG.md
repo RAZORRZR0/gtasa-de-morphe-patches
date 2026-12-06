@@ -1,3 +1,17 @@
+## [1.7.0-dev.5](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.7.0-dev.4...v1.7.0-dev.5) (2026-12-06)
+
+### ✨ New Features
+
+* GTA: SA classic 2.11: CLEO script support ([5bc3795](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/5bc3795d64754ed2c0114417b2de0ff7def72a67))
+
+### 🔧 Improvements
+
+* GTA: SA classic 2.11: lock-free render queue and no redundant eglMakeCurrent (benchmark 41.7 to 68.8 FPS); frame rate tweaks split into PerfBoost; mods take setting changes while the game runs ([6d929c2](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/6d929c20f123eaf15a673a9e3b2c9d8fcea62ef4))
+
+### 🐛 Bug Fixes
+
+* GTA: SA classic 2.11: no more stutter when turning the camera with map mods (Raise game limits raises the loaded-model list from 1500 to 20000); benchmark no longer stops at the start ([46bb31d](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/46bb31db4cb08b1ed47d6437bee68c30a2547a00))
+
 ## [1.7.0-dev.4](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.7.0-dev.3...v1.7.0-dev.4) (2026-12-05)
 
 ### 🐛 Bug Fixes
