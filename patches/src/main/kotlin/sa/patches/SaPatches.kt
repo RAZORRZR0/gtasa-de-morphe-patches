@@ -263,6 +263,22 @@ val limitAdjusterPatch = rawResourcePatch(
 }
 
 @Suppress("unused")
+val cleoPatch = rawResourcePatch(
+    name = "Add CLEO script support",
+    description = "CLEO Android ported to 2.11: runs .csa and .csi scripts from modloader/CLEO/, with the swipe-down CLEO menu. Adds the car spawner and cheats menu scripts.",
+    default = false,
+) {
+    compatibleWith(GTASA_CLASSIC)
+    dependsOn(modloaderPatch, modloaderLibrariesPatch)
+    execute {
+        addMod(
+            "CLEO", "libCLEO.so" to "libCLEO.so",
+            *listOf("gtasa.carspawn.csi", "gtasa.carspawn.fxt", "gtasa.cheats.csi", "gtasa.cheats.fxt").map { it to "cleo/$it" }.toTypedArray(),
+        )
+    }
+}
+
+@Suppress("unused")
 val project2dfxPatch = rawResourcePatch(
     name = "Add distant lights",
     description = "Project2DFX: lamps and traffic lights visible to the horizon, longer view and draw distance. Costs FPS: the game and render threads are about 20% busier; lower the distances in SALodLights.ini for more FPS.",

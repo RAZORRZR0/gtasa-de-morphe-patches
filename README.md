@@ -247,6 +247,7 @@ For `com.rockstargames.gtasa` **2.11.311** (arm64), the full single APK (about 2
 | **Add distant lights** | on | [Project2DFX](https://github.com/RAZORRZR0/Project2DFX-Android): lights to the horizon, longer view and draw distance. **Costs FPS**: the game and render threads are about 20% busier; lower the distances in `SALodLights.ini` for more FPS. |
 | **Add PS2 graphics** | on | SkyGFX: PS2 shaders, lighting, sun, colour filter and glow (filter and glow need Effects on High). |
 | **Use PS2 weather colours** | on | PS2 1.03 time cycle and seabed. Made for **Add PS2 graphics**. |
+| **Add CLEO script support** | off | [CLEO Android](https://github.com/RAZORRZR0/CLEO-ANDROID) ported to 2.11 arm64: `.csa` scripts start with the game, `.csi` scripts from the CLEO menu (swipe from the top of the screen to the bottom through the centre). Scripts go in `files/modloader/CLEO/`; the car spawner and cheats menu scripts come with it. |
 | **Add extra map props** | on | [Project Props 4](https://github.com/user-grinch/Project-Props): thousands of props. Downloads 90 MB while patching (needs internet), each file hash-checked. Needs **Raise game limits**. |
 
 Each mod goes into its own folder under `files/modloader/`, under the name its README suggests, so it replaces a copy
