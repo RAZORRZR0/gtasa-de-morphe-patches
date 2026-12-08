@@ -1,3 +1,9 @@
+## [1.8.0-dev.2](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.8.0-dev.1...v1.8.0-dev.2) (2026-12-08)
+
+### ✨ New Features
+
+* GTA: SA classic 2.11: Improve traffic AI is on by default ([23e76fa](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/23e76fa227f1a14b768be138f4055cc09a90968e))
+
 ## [1.8.0-dev.1](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.7.0...v1.8.0-dev.1) (2026-12-08)
 
 ### ✨ New Features
