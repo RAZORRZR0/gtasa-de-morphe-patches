@@ -1,3 +1,9 @@
+## [1.8.0-dev.1](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.7.0...v1.8.0-dev.1) (2026-12-08)
+
+### ✨ New Features
+
+* GTA: SA classic 2.11: Improve traffic AI (Real Traffic Fix) ([7293a14](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/7293a146613db8f880f40641a6fa18f940bdd755))
+
 ## [1.7.0](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.6.1...v1.7.0) (2026-12-07)
 
 ### ✨ New Features
