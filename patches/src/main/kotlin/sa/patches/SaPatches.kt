@@ -282,7 +282,7 @@ val cleoPatch = rawResourcePatch(
 val realTrafficFixPatch = rawResourcePatch(
     name = "Improve traffic AI",
     description = "Real Traffic Fix: traffic uses real physics, slows for cars, walls and steep ground ahead, speeds up on free roads, honks less and keeps slow vehicles in the slow lane.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(GTASA_CLASSIC)
     dependsOn(modloaderPatch, modloaderLibrariesPatch)
