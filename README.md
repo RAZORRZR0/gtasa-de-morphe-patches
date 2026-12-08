@@ -89,6 +89,7 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 | [Add distant lights](#add-distant-lights) | Project2DFX: lamps and traffic lights visible to the horizon, longer view and draw distance. Costs FPS: the game and render threads are about 20% busier; lower the distances in SALodLights.ini for more FPS. |  |
 | [Add extra map props](#add-extra-map-props) | Project Props 4: thousands of props across the map. Downloads 90 MB while patching, so it needs internet. Needs Raise game limits. |  |
 | [Add mod loader](#add-mod-loader) | Mod Loader (port of thelink2012's modloader). Put mods in folders under Android/data/com.rockstargames.gtasa/files/modloader/; manage them in Options, Mod Loader. |  |
+| [Improve traffic AI](#improve-traffic-ai) | Real Traffic Fix: traffic uses real physics, slows for cars, walls and steep ground ahead, speeds up on free roads, honks less and keeps slow vehicles in the slow lane. |  |
 | [Raise CPU clocks for late frames](#raise-cpu-clocks-for-late-frames) | Asks Android (13+) to raise CPU clocks when frames run late. | • Target frame rate |
 | [Raise game limits](#raise-game-limits) | Open Limit Adjuster: raises the game's pools to PC "unlimited" sizes, so big map and vehicle mods don't crash. |  |
 | [Show performance overlay](#show-performance-overlay) | RTSS-style overlay: FPS, frame time, lows, graph, CPU, RAM, battery, temperature. Edit PerfOverlay.ini to change it. | • Position<br>• Text size<br>• Frame time graph<br>• CPU, RAM, battery and temperature |
@@ -246,6 +247,7 @@ For `com.rockstargames.gtasa` **2.11.311** (arm64), the full single APK (about 2
 | **Add benchmark mode** | off | At every start, flies from Grove Street to San Fierro and reports average FPS, 1% low and stutters (also in `PerfOverlay/Benchmark.txt`). Options: speed, delay. |
 | **Raise game limits** | on | [Open Limit Adjuster](https://github.com/RAZORRZR0/III.VC.SA.LimitAdjuster-Android): pools raised to PC `unlimited` sizes, so big mods don't crash. |
 | **Add distant lights** | on | [Project2DFX](https://github.com/RAZORRZR0/Project2DFX-Android): lights to the horizon, longer view and draw distance. **Costs FPS**: the game and render threads are about 20% busier; lower the distances in `SALodLights.ini` for more FPS. |
+| **Improve traffic AI** | off | [Real Traffic Fix](https://github.com/RAZORRZR0/real-traffic-fix) by Junior_Djjr: traffic drives with real physics, looks ahead for cars, walls and steep ground, speeds up on free roads and slows in turns, honks less, keeps slow vehicles in the slow lane, avoids lane changes next to you, and frees cars stuck in the ground. Settings in `files/modloader/RealTrafficFix/RealTrafficFix.ini`. |
 | **Add PS2 graphics** | on | SkyGFX: PS2 shaders, lighting, sun, colour filter and glow (filter and glow need Effects on High). |
 | **Use PS2 weather colours** | on | PS2 1.03 time cycle and seabed. Made for **Add PS2 graphics**. |
 | **Add CLEO script support** | off | [CLEO Android](https://github.com/RAZORRZR0/CLEO-ANDROID) ported to 2.11 arm64: `.csa` scripts start with the game, `.csi` scripts from the CLEO menu (swipe from the top of the screen to the bottom through the centre). Scripts go in `files/modloader/CLEO/`; the car spawner and cheats menu scripts come with it. |
@@ -270,7 +272,8 @@ benchmark. Each patch turns its own part on in `PerfBoost.ini` or `PerfOverlay.i
   fix) and the benchmark: RAZORRZR0.
 - **Classic SA mods** (ported to 2.11 by RAZORRZR0): Open Limit Adjuster by ThirteenAG and the
   [GTAmodding](https://github.com/GTAmodding/III.VC.SA.LimitAdjuster) community (MIT);
-  [Project2DFX](https://github.com/ThirteenAG/III.VC.SA.IV.Project2DFX) by ThirteenAG (GPL-3.0); SkyGFX from aap's
+  [Project2DFX](https://github.com/ThirteenAG/III.VC.SA.IV.Project2DFX) by ThirteenAG (GPL-3.0);
+  [Real Traffic Fix](https://github.com/JuniorDjjr/real-traffic-fix) by Junior_Djjr (MIT); SkyGFX from aap's
   [skygfx](https://github.com/aap/skygfx) and JuniorDjjr's SkyGfx Extended; the PS2 time cycle and seabed are from GTA:
   San Andreas for PS2 1.03 (Rockstar Games), extracted by Kevin.
 - **AMD FidelityFX Super Resolution 1** (FSR in *Add PS2 graphics*): AMD, MIT license.

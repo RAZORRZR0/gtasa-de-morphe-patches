@@ -279,6 +279,17 @@ val cleoPatch = rawResourcePatch(
 }
 
 @Suppress("unused")
+val realTrafficFixPatch = rawResourcePatch(
+    name = "Improve traffic AI",
+    description = "Real Traffic Fix: traffic uses real physics, slows for cars, walls and steep ground ahead, speeds up on free roads, honks less and keeps slow vehicles in the slow lane.",
+    default = false,
+) {
+    compatibleWith(GTASA_CLASSIC)
+    dependsOn(modloaderPatch, modloaderLibrariesPatch)
+    execute { addMod("RealTrafficFix", "libRealTrafficFix.so" to "libRealTrafficFix.so") }
+}
+
+@Suppress("unused")
 val project2dfxPatch = rawResourcePatch(
     name = "Add distant lights",
     description = "Project2DFX: lamps and traffic lights visible to the horizon, longer view and draw distance. Costs FPS: the game and render threads are about 20% busier; lower the distances in SALodLights.ini for more FPS.",
