@@ -266,7 +266,7 @@ val limitAdjusterPatch = rawResourcePatch(
 @Suppress("unused")
 val cleoPatch = rawResourcePatch(
     name = "Add CLEO script support",
-    description = "CLEO Android ported to 2.11: runs .csa and .csi scripts from modloader/CLEO/, with the swipe-down CLEO menu. Adds the car spawner and cheats menu scripts.",
+    description = "CLEO Android ported to 2.11, with all CLEO+ opcodes built in: runs .csa and .csi scripts from modloader/CLEO/, with the swipe-down CLEO menu. Adds the car spawner and cheats menu scripts.",
     default = false,
 ) {
     compatibleWith(GTASA_CLASSIC)
