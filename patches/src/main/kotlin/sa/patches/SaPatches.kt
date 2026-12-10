@@ -121,7 +121,8 @@ private val perfBoostPatch = rawResourcePatch {
         get("$PERF_BOOST/libPerfBoost.so", false).apply { parentFile.mkdirs() }.writeBytes(bundled("libPerfBoost.so"))
         get("$PERF_BOOST/PerfBoost.ini", false).writeBytes(bundled("PerfBoost.ini"))
         setPerfBoost(
-            "FastRenderQueue" to 0, "FrameLimiter" to -1, "PerformanceHint" to 0, "MaxFps" to 0, "PinThreads" to 0,
+            "FastRenderQueue" to 0, "LockFreeQueue" to 0, "FastIm3D" to 0, "ReflectionsEvery" to 1,
+            "FrameLimiter" to -1, "PerformanceHint" to 0, "MaxFps" to 0, "PinThreads" to 0,
         )
     }
 }
@@ -138,12 +139,12 @@ private val perfOverlayPatch = rawResourcePatch {
 @Suppress("unused")
 val fastRenderQueuePatch = rawResourcePatch(
     name = "Speed up rendering",
-    description = "Lock-free render queue and no redundant eglMakeCurrent. Benchmark: 41.7 to 68.8 FPS average.",
+    description = "Lock-free render queue, no redundant eglMakeCurrent, RwIm3D drawn in bulk, car reflections redrawn every second frame. Benchmark: 41.7 to 68.8 FPS average.",
     default = true,
 ) {
     compatibleWith(GTASA_CLASSIC)
     dependsOn(modloaderPatch, perfBoostPatch)
-    execute { setPerfBoost("FastRenderQueue" to 1) }
+    execute { setPerfBoost("FastRenderQueue" to 1, "LockFreeQueue" to 1, "FastIm3D" to 1, "ReflectionsEvery" to 2) }
 }
 
 @Suppress("unused")

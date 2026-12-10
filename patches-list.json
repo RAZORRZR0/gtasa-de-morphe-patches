@@ -708,7 +708,7 @@
     },
     {
       "name": "Speed up rendering",
-      "description": "Lock-free render queue and no redundant eglMakeCurrent. Benchmark: 41.7 to 68.8 FPS average.",
+      "description": "Lock-free render queue, no redundant eglMakeCurrent, RwIm3D drawn in bulk, car reflections redrawn every second frame. Benchmark: 41.7 to 68.8 FPS average.",
       "default": true,
       "category": null,
       "compatiblePackages": [

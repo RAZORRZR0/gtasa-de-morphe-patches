@@ -93,7 +93,7 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 | [Raise CPU clocks for late frames](#raise-cpu-clocks-for-late-frames) | Asks Android (13+) to raise CPU clocks when frames run late. | • Target frame rate |
 | [Raise game limits](#raise-game-limits) | Open Limit Adjuster: raises the game's pools to PC "unlimited" sizes, so big map and vehicle mods don't crash. |  |
 | [Show performance overlay](#show-performance-overlay) | RTSS-style overlay: FPS, frame time, lows, graph, CPU, RAM, battery, temperature. Edit PerfOverlay.ini to change it. | • Position<br>• Text size<br>• Frame time graph<br>• CPU, RAM, battery and temperature |
-| [Speed up rendering](#speed-up-rendering) | Lock-free render queue and no redundant eglMakeCurrent. Benchmark: 41.7 to 68.8 FPS average. |  |
+| [Speed up rendering](#speed-up-rendering) | Lock-free render queue, no redundant eglMakeCurrent, RwIm3D drawn in bulk, car reflections redrawn every second frame. Benchmark: 41.7 to 68.8 FPS average. |  |
 | [Unlock 60 FPS](#unlock-60-fps) | Stops the game from locking itself to 30 FPS after a few minutes under 50 FPS. | • Frame limiter |
 | [Use PS2 weather colours](#use-ps2-weather-colours) | PS2 1.03 time cycle (sky, light, fog, water colours) and seabed. Made for Add PS2 graphics. |  |
 
@@ -240,7 +240,7 @@ For `com.rockstargames.gtasa` **2.11.311** (arm64), the full single APK (about 2
 | Patch | Default | What it does |
 |---|---|---|
 | **Add mod loader** | on | [Mod Loader for Android](https://github.com/RAZORRZR0/modloader-android), a port of thelink2012's modloader. Mods go in folders under `files/modloader/`; Options → Mod Loader turns them on and off. |
-| **Speed up rendering** | on | The render queue runs without a lock, and the render thread skips `eglMakeCurrent` when its context is already current (the driver submits GPU work on each call). Benchmark flight: **41.7 → 68.8 FPS** average, frames over 50 ms 62 → 13. |
+| **Speed up rendering** | on | The render queue runs without a lock, and the render thread skips `eglMakeCurrent` when its context is already current (the driver submits GPU work on each call). The game thread also queues without the lock, RwIm3D's triangles (water, shadows, clouds, distant cars) reach the GL emulation in bulk instead of a call per vertex, and the car paint's reflection map is redrawn every second frame (`ReflectionsEvery` in PerfBoost.ini; 1 restores the game's every frame). Benchmark flight: **41.7 → 68.8 FPS** average, frames over 50 ms 62 → 13. |
 | **Unlock 60 FPS** | on | Stops the game from locking itself to 30 FPS. Option: limiter off, on, or as unpatched. |
 | **Raise CPU clocks for late frames** | on | Android performance hint (13+): higher CPU clocks when frames run late. Option: target 60, 45 or 30 FPS. |
 | **Show performance overlay** | off | RTSS-style overlay: FPS, frame time, lows, graph, CPU, RAM, battery, temperature. Options: corner, size, graph, system lines. |
