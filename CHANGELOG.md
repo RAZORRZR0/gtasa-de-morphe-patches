@@ -1,3 +1,9 @@
+## [1.8.0-dev.3](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.8.0-dev.2...v1.8.0-dev.3) (2026-12-10)
+
+### 🔧 Improvements
+
+* GTA: SA classic 2.11: game thread queues without the render queue lock, RwIm3D in bulk, car reflections every second frame; Project2DFX traffic on its own thread, lamps through a grid, cheaper searchlights ([dd9662c](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/dd9662cf11fd4632a19c14cf47b0fd455fa582db))
+
 ## [1.8.0-dev.2](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.8.0-dev.1...v1.8.0-dev.2) (2026-12-08)
 
 ### ✨ New Features
