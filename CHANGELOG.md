@@ -1,3 +1,9 @@
+## [1.8.0-dev.7](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.8.0-dev.6...v1.8.0-dev.7) (2026-12-11)
+
+### 🐛 Bug Fixes
+
+* GTA: SA classic 2.11: PC script crashes, and touch controls as PC keys ([a0c3651](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/a0c36518068678f554cb40d48553e23cdc1d9fd4))
+
 ## [1.8.0-dev.6](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.8.0-dev.5...v1.8.0-dev.6) (2026-12-11)
 
 ### ✨ New Features
