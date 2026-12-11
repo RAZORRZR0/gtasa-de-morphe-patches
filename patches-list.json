@@ -31,7 +31,7 @@
     },
     {
       "name": "Add CLEO script support",
-      "description": "CLEO Android ported to 2.11, with the CLEO 4 and all CLEO+ opcodes built in: runs .csa and .csi scripts from modloader/CLEO/. Swipe down or tap the CLEO tab for the script menu; tap a script to start it, tap again to stop it. Adds the SA scripts ported to 2.11: car balance, car boost, car spawn, cheats, fight master, first person driving, flying, invincibility, jetpack, mission selector, open houses, passenger, regen and stats.",
+      "description": "CLEO Android ported to 2.11, with the CLEO 4, CLEO 5 and all CLEO+ opcodes built in: runs .csa and .csi scripts, and PC .cs scripts, from modloader/CLEO/. Swipe down or tap the CLEO tab for the script menu; tap a script to start it, tap again to stop it. Adds the SA scripts ported to 2.11: car balance, car boost, car spawn, cheats, fight master, first person driving, flying, invincibility, jetpack, mission selector, open houses, passenger, regen and stats.",
       "default": false,
       "category": null,
       "compatiblePackages": [
