@@ -11,6 +11,7 @@ import app.morphe.patcher.patch.ResourcePatchContext
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.intOption
 import app.morphe.patcher.patch.rawResourcePatch
+import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.patch.stringOption
 import app.morphe.patcher.patch.booleanOption
 import com.android.tools.smali.dexlib2.Opcode
@@ -62,14 +63,27 @@ private val modloaderLibrariesPatch = rawResourcePatch {
     }
 }
 
+/** All files access: with it granted (Settings, Apps, the game), the mods live in GTASA/modloader/ in internal storage. */
+private val allFilesAccessPatch = resourcePatch {
+    execute {
+        document("AndroidManifest.xml").use { doc ->
+            val manifest = doc.documentElement
+            val name = "android.permission.MANAGE_EXTERNAL_STORAGE"
+            val perms = doc.getElementsByTagName("uses-permission")
+            if ((0 until perms.length).none { (perms.item(it) as org.w3c.dom.Element).getAttribute("android:name") == name })
+                manifest.insertBefore(doc.createElement("uses-permission").apply { setAttribute("android:name", name) }, manifest.firstChild)
+        }
+    }
+}
+
 @Suppress("unused")
 val modloaderPatch = bytecodePatch(
     name = "Add mod loader",
-    description = "Mod Loader (port of thelink2012's modloader). Put mods in folders under Android/data/com.rockstargames.gtasa/files/modloader/; manage them in Options, Mod Loader.",
+    description = "Mod Loader (port of thelink2012's modloader). Put mods in folders under GTASA/modloader/ in internal storage (the first start asks for All files access, which it needs), else under Android/data/com.rockstargames.gtasa/files/modloader/; manage them in Options, Mod Loader.",
     default = true,
 ) {
     compatibleWith(GTASA_CLASSIC)
-    dependsOn(modloaderLibrariesPatch, extractNativeLibsPatch)
+    dependsOn(modloaderLibrariesPatch, extractNativeLibsPatch, allFilesAccessPatch)
     extendWith("extensions/extension.mpe")
 
     execute {
@@ -121,7 +135,8 @@ private val perfBoostPatch = rawResourcePatch {
         get("$PERF_BOOST/libPerfBoost.so", false).apply { parentFile.mkdirs() }.writeBytes(bundled("libPerfBoost.so"))
         get("$PERF_BOOST/PerfBoost.ini", false).writeBytes(bundled("PerfBoost.ini"))
         setPerfBoost(
-            "FastRenderQueue" to 0, "FrameLimiter" to -1, "PerformanceHint" to 0, "MaxFps" to 0, "PinThreads" to 0,
+            "FastRenderQueue" to 0, "LockFreeQueue" to 0, "FastIm3D" to 0, "ReflectionsEvery" to 1,
+            "FrameLimiter" to -1, "PerformanceHint" to 0, "MaxFps" to 0, "PinThreads" to 0,
         )
     }
 }
@@ -138,12 +153,12 @@ private val perfOverlayPatch = rawResourcePatch {
 @Suppress("unused")
 val fastRenderQueuePatch = rawResourcePatch(
     name = "Speed up rendering",
-    description = "Lock-free render queue and no redundant eglMakeCurrent. Benchmark: 41.7 to 68.8 FPS average.",
+    description = "Lock-free render queue, no redundant eglMakeCurrent, RwIm3D drawn in bulk, car reflections redrawn every second frame. Benchmark: 41.7 to 68.8 FPS average.",
     default = true,
 ) {
     compatibleWith(GTASA_CLASSIC)
     dependsOn(modloaderPatch, perfBoostPatch)
-    execute { setPerfBoost("FastRenderQueue" to 1) }
+    execute { setPerfBoost("FastRenderQueue" to 1, "LockFreeQueue" to 1, "FastIm3D" to 1, "ReflectionsEvery" to 2) }
 }
 
 @Suppress("unused")
@@ -265,7 +280,10 @@ val limitAdjusterPatch = rawResourcePatch(
 @Suppress("unused")
 val cleoPatch = rawResourcePatch(
     name = "Add CLEO script support",
-    description = "CLEO Android ported to 2.11: runs .csa and .csi scripts from modloader/CLEO/, with the swipe-down CLEO menu. Adds the car spawner and cheats menu scripts.",
+    description = "CLEO Android ported to 2.11, with the CLEO 4, CLEO 5 and all CLEO+ opcodes built in: runs .csa and .csi scripts, and PC .cs scripts, from modloader/CLEO/. " +
+        "Swipe down or tap the CLEO tab for the script menu; tap a script to start it, tap again to stop it. " +
+        "Adds the SA scripts ported to 2.11: car balance, car boost, car spawn, cheats, fight master, first person driving, flying, " +
+        "invincibility, jetpack, mission selector, open houses, passenger, regen and stats.",
     default = false,
 ) {
     compatibleWith(GTASA_CLASSIC)
@@ -273,9 +291,26 @@ val cleoPatch = rawResourcePatch(
     execute {
         addMod(
             "CLEO", "libCLEO.so" to "libCLEO.so",
-            *listOf("gtasa.carspawn.csi", "gtasa.carspawn.fxt", "gtasa.cheats.csi", "gtasa.cheats.fxt").map { it to "cleo/$it" }.toTypedArray(),
+            *listOf(
+                "gtasa.car_balance.csi", "gtasa.car_boost.csi", "gtasa.car_spawn.csi", "gtasa.car_spawn.fxt",
+                "gtasa.cheats.csi", "gtasa.cheats.fxt", "gtasa.fight_master.csi",
+                "gtasa.first_person_driving.csi", "gtasa.first_person_driving.fxt", "gtasa.flying.csi",
+                "gtasa.invincibility.csi", "gtasa.jetpack.csi", "gtasa.mission_selector.csi", "gtasa.mission_selector.fxt",
+                "gtasa.openhouses.csi", "gtasa.passenger.csi", "gtasa.passenger.fxt", "gtasa.regen.csi", "gtasa.stats.csi",
+            ).map { it to "cleo/$it" }.toTypedArray(),
         )
     }
+}
+
+@Suppress("unused")
+val realTrafficFixPatch = rawResourcePatch(
+    name = "Improve traffic AI",
+    description = "Real Traffic Fix: traffic uses real physics, slows for cars, walls and steep ground ahead, speeds up on free roads, honks less and keeps slow vehicles in the slow lane.",
+    default = true,
+) {
+    compatibleWith(GTASA_CLASSIC)
+    dependsOn(modloaderPatch, modloaderLibrariesPatch)
+    execute { addMod("RealTrafficFix", "libRealTrafficFix.so" to "libRealTrafficFix.so") }
 }
 
 @Suppress("unused")

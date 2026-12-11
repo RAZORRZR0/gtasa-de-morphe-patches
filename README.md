@@ -43,7 +43,7 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 > Morphe Manager shows the patches as new: check your selection once before patching.
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.7.0](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/releases/tag/v1.7.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;25 patches total
+> **[v1.8.0-dev.8](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/releases/tag/v1.8.0-dev.8)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;26 patches total
 <details open>
 <summary>📦 GTA: SA&nbsp;&nbsp;•&nbsp;&nbsp;10 patches</summary>
 <br>
@@ -71,7 +71,7 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 </details>
 
 <details open>
-<summary>📦 GTA: SA (classic)&nbsp;&nbsp;•&nbsp;&nbsp;12 patches</summary>
+<summary>📦 GTA: SA (classic)&nbsp;&nbsp;•&nbsp;&nbsp;13 patches</summary>
 <br>
 
 **Package name:** `com.rockstargames.gtasa`
@@ -83,16 +83,17 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Add CLEO script support](#add-cleo-script-support) | CLEO Android ported to 2.11: runs .csa and .csi scripts from modloader/CLEO/, with the swipe-down CLEO menu. Adds the car spawner and cheats menu scripts. |  |
+| [Add CLEO script support](#add-cleo-script-support) | CLEO Android ported to 2.11, with the CLEO 4, CLEO 5 and all CLEO+ opcodes built in: runs .csa and .csi scripts, and PC .cs scripts, from modloader/CLEO/. Swipe down or tap the CLEO tab for the script menu; tap a script to start it, tap again to stop it. Adds the SA scripts ported to 2.11: car balance, car boost, car spawn, cheats, fight master, first person driving, flying, invincibility, jetpack, mission selector, open houses, passenger, regen and stats. |  |
 | [Add PS2 graphics](#add-ps2-graphics) | SkyGFX: PS2 shaders, lighting, sun, colour filter and glow. Filter and glow need Effects on High. |  |
 | [Add benchmark mode](#add-benchmark-mode) | At every start, flies the player from Grove Street to San Fierro and shows average FPS, 1% low and stutters. Results go to PerfOverlay/Benchmark.txt. | • Speed<br>• Start delay |
 | [Add distant lights](#add-distant-lights) | Project2DFX: lamps and traffic lights visible to the horizon, longer view and draw distance. Costs FPS: the game and render threads are about 20% busier; lower the distances in SALodLights.ini for more FPS. |  |
 | [Add extra map props](#add-extra-map-props) | Project Props 4: thousands of props across the map. Downloads 90 MB while patching, so it needs internet. Needs Raise game limits. |  |
-| [Add mod loader](#add-mod-loader) | Mod Loader (port of thelink2012's modloader). Put mods in folders under Android/data/com.rockstargames.gtasa/files/modloader/; manage them in Options, Mod Loader. |  |
+| [Add mod loader](#add-mod-loader) | Mod Loader (port of thelink2012's modloader). Put mods in folders under GTASA/modloader/ in internal storage (the first start asks for All files access, which it needs), else under Android/data/com.rockstargames.gtasa/files/modloader/; manage them in Options, Mod Loader. |  |
+| [Improve traffic AI](#improve-traffic-ai) | Real Traffic Fix: traffic uses real physics, slows for cars, walls and steep ground ahead, speeds up on free roads, honks less and keeps slow vehicles in the slow lane. |  |
 | [Raise CPU clocks for late frames](#raise-cpu-clocks-for-late-frames) | Asks Android (13+) to raise CPU clocks when frames run late. | • Target frame rate |
 | [Raise game limits](#raise-game-limits) | Open Limit Adjuster: raises the game's pools to PC "unlimited" sizes, so big map and vehicle mods don't crash. |  |
 | [Show performance overlay](#show-performance-overlay) | RTSS-style overlay: FPS, frame time, lows, graph, CPU, RAM, battery, temperature. Edit PerfOverlay.ini to change it. | • Position<br>• Text size<br>• Frame time graph<br>• CPU, RAM, battery and temperature |
-| [Speed up rendering](#speed-up-rendering) | Lock-free render queue and no redundant eglMakeCurrent. Benchmark: 41.7 to 68.8 FPS average. |  |
+| [Speed up rendering](#speed-up-rendering) | Lock-free render queue, no redundant eglMakeCurrent, RwIm3D drawn in bulk, car reflections redrawn every second frame. Benchmark: 41.7 to 68.8 FPS average. |  |
 | [Unlock 60 FPS](#unlock-60-fps) | Stops the game from locking itself to 30 FPS after a few minutes under 50 FPS. | • Frame limiter |
 | [Use PS2 weather colours](#use-ps2-weather-colours) | PS2 1.03 time cycle (sky, light, fog, water colours) and seabed. Made for Add PS2 graphics. |  |
 
@@ -239,16 +240,17 @@ For `com.rockstargames.gtasa` **2.11.311** (arm64), the full single APK (about 2
 | Patch | Default | What it does |
 |---|---|---|
 | **Add mod loader** | on | [Mod Loader for Android](https://github.com/RAZORRZR0/modloader-android), a port of thelink2012's modloader. Mods go in folders under `files/modloader/`; Options → Mod Loader turns them on and off. |
-| **Speed up rendering** | on | The render queue runs without a lock, and the render thread skips `eglMakeCurrent` when its context is already current (the driver submits GPU work on each call). Benchmark flight: **41.7 → 68.8 FPS** average, frames over 50 ms 62 → 13. |
+| **Speed up rendering** | on | The render queue runs without a lock, and the render thread skips `eglMakeCurrent` when its context is already current (the driver submits GPU work on each call). The game thread also queues without the lock, RwIm3D's triangles (water, shadows, clouds, distant cars) reach the GL emulation in bulk instead of a call per vertex, and the car paint's reflection map is redrawn every second frame (`ReflectionsEvery` in PerfBoost.ini; 1 restores the game's every frame). Benchmark flight: **41.7 → 68.8 FPS** average, frames over 50 ms 62 → 13. |
 | **Unlock 60 FPS** | on | Stops the game from locking itself to 30 FPS. Option: limiter off, on, or as unpatched. |
 | **Raise CPU clocks for late frames** | on | Android performance hint (13+): higher CPU clocks when frames run late. Option: target 60, 45 or 30 FPS. |
 | **Show performance overlay** | off | RTSS-style overlay: FPS, frame time, lows, graph, CPU, RAM, battery, temperature. Options: corner, size, graph, system lines. |
 | **Add benchmark mode** | off | At every start, flies from Grove Street to San Fierro and reports average FPS, 1% low and stutters (also in `PerfOverlay/Benchmark.txt`). Options: speed, delay. |
 | **Raise game limits** | on | [Open Limit Adjuster](https://github.com/RAZORRZR0/III.VC.SA.LimitAdjuster-Android): pools raised to PC `unlimited` sizes, so big mods don't crash. |
 | **Add distant lights** | on | [Project2DFX](https://github.com/RAZORRZR0/Project2DFX-Android): lights to the horizon, longer view and draw distance. **Costs FPS**: the game and render threads are about 20% busier; lower the distances in `SALodLights.ini` for more FPS. |
+| **Improve traffic AI** | on | [Real Traffic Fix](https://github.com/RAZORRZR0/real-traffic-fix) by Junior_Djjr: traffic drives with real physics, looks ahead for cars, walls and steep ground, speeds up on free roads and slows in turns, honks less, keeps slow vehicles in the slow lane, avoids lane changes next to you, and frees cars stuck in the ground. Settings in `files/modloader/RealTrafficFix/RealTrafficFix.ini`. |
 | **Add PS2 graphics** | on | SkyGFX: PS2 shaders, lighting, sun, colour filter and glow (filter and glow need Effects on High). |
 | **Use PS2 weather colours** | on | PS2 1.03 time cycle and seabed. Made for **Add PS2 graphics**. |
-| **Add CLEO script support** | off | [CLEO Android](https://github.com/RAZORRZR0/CLEO-ANDROID) ported to 2.11 arm64: `.csa` scripts start with the game, `.csi` scripts from the CLEO menu (swipe from the top of the screen to the bottom through the centre). Scripts go in `files/modloader/CLEO/`; the car spawner and cheats menu scripts come with it. |
+| **Add CLEO script support** | off | [CLEO Android](https://github.com/RAZORRZR0/CLEO-ANDROID) ported to 2.11 arm64, with the CLEO 4 and [CLEO 5](https://github.com/cleolibrary/CLEO5) opcodes (MP3 and WAV audio streams included) and all 318 [CLEO+](https://github.com/JuniorDjjr/CLEOPlus) opcodes built in: `.csa` scripts start with the game, and so do PC `.cs` scripts, whose PC addresses reach 2.11's functions and variables of the same name, `.csi` scripts from the CLEO menu (swipe from the top of the screen to the bottom through the centre, or tap the CLEO tab after a save loads; tap a running script again to stop it). Scripts go in `files/modloader/CLEO/`; it comes with the 14 SA scripts ported to 2.11, all started from the menu. Settings in the menu edits the ini files in the CLEO folder. For PC scripts' key checks, the movement stick presses W A S D and accelerate (the jetpack's up) presses Left Shift. |
 | **Add extra map props** | on | [Project Props 4](https://github.com/user-grinch/Project-Props): thousands of props. Downloads 90 MB while patching (needs internet), each file hash-checked. Needs **Raise game limits**. |
 
 Each mod goes into its own folder under `files/modloader/`, under the name its README suggests, so it replaces a copy
@@ -270,7 +272,8 @@ benchmark. Each patch turns its own part on in `PerfBoost.ini` or `PerfOverlay.i
   fix) and the benchmark: RAZORRZR0.
 - **Classic SA mods** (ported to 2.11 by RAZORRZR0): Open Limit Adjuster by ThirteenAG and the
   [GTAmodding](https://github.com/GTAmodding/III.VC.SA.LimitAdjuster) community (MIT);
-  [Project2DFX](https://github.com/ThirteenAG/III.VC.SA.IV.Project2DFX) by ThirteenAG (GPL-3.0); SkyGFX from aap's
+  [Project2DFX](https://github.com/ThirteenAG/III.VC.SA.IV.Project2DFX) by ThirteenAG (GPL-3.0);
+  [Real Traffic Fix](https://github.com/JuniorDjjr/real-traffic-fix) by Junior_Djjr (MIT); SkyGFX from aap's
   [skygfx](https://github.com/aap/skygfx) and JuniorDjjr's SkyGfx Extended; the PS2 time cycle and seabed are from GTA:
   San Andreas for PS2 1.03 (Rockstar Games), extracted by Kevin.
 - **AMD FidelityFX Super Resolution 1** (FSR in *Add PS2 graphics*): AMD, MIT license.
@@ -312,7 +315,9 @@ benchmark. Each patch turns its own part on in `PerfBoost.ini` or `PerfOverlay.i
   `libstd.*.so` plugins to `lib/arm64-v8a/`, and *Add mod loader* calls `Boot.startModloader()` in `GameNative`'s static
   init right after `loadLibrary("Game")` (and removes a `loadLibrary("modloader")` from a build patched by
   modloader-android's `tools/patch_apk.sh`). Its mods go in `assets/gtade/files/`, which `Boot` copies, at any depth,
-  to `Android/data/com.rockstargames.gtasa/files/` before loading `libmodloader.so`. An `.ini` line ending in
+  to `Android/data/com.rockstargames.gtasa/files/` before loading `libmodloader.so`, or to `GTASA/` in internal
+  storage once the game has All files access (the patch adds the permission; the first start without it opens its
+  page), which `libmodloader.so` then reads. The first start with it moves `modloader/` there from Android/data. An `.ini` line ending in
   `; set by the patch` takes the patch's value at every re-patch. The plugins find the game's code by `libGame.so`'s
   exported symbols and by instruction patterns, never by address. Sources: `native/sa/build.sh` builds them from
   modloader-android, PerfOverlay-Android and PerfBoost-Android; patches in `patches/src/main/kotlin/sa/`.
