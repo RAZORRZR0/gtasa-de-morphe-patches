@@ -1,3 +1,9 @@
+## [1.8.0-dev.5](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.8.0-dev.4...v1.8.0-dev.5) (2026-12-11)
+
+### ✨ New Features
+
+* GTA: SA classic 2.11: CLEO menu reworked, CLEO 4 opcodes and all 14 SA scripts ([f265748](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/f26574846aad43e5332869433c723f8750e40294))
+
 ## [1.8.0-dev.4](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.8.0-dev.3...v1.8.0-dev.4) (2026-12-10)
 
 ### ✨ New Features
