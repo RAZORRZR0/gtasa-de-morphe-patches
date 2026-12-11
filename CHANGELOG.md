@@ -1,3 +1,9 @@
+## [1.8.0-dev.8](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.8.0-dev.7...v1.8.0-dev.8) (2026-12-11)
+
+### ✨ New Features
+
+* GTA: SA classic 2.11: mods in GTASA/modloader in internal storage ([d01b9cf](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/d01b9cfced9119839a1b94afe57e727939a2e89b))
+
 ## [1.8.0-dev.7](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.8.0-dev.6...v1.8.0-dev.7) (2026-12-11)
 
 ### 🐛 Bug Fixes
