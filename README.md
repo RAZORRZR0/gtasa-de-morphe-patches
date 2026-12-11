@@ -88,7 +88,7 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 | [Add benchmark mode](#add-benchmark-mode) | At every start, flies the player from Grove Street to San Fierro and shows average FPS, 1% low and stutters. Results go to PerfOverlay/Benchmark.txt. | • Speed<br>• Start delay |
 | [Add distant lights](#add-distant-lights) | Project2DFX: lamps and traffic lights visible to the horizon, longer view and draw distance. Costs FPS: the game and render threads are about 20% busier; lower the distances in SALodLights.ini for more FPS. |  |
 | [Add extra map props](#add-extra-map-props) | Project Props 4: thousands of props across the map. Downloads 90 MB while patching, so it needs internet. Needs Raise game limits. |  |
-| [Add mod loader](#add-mod-loader) | Mod Loader (port of thelink2012's modloader). Put mods in folders under Android/data/com.rockstargames.gtasa/files/modloader/; manage them in Options, Mod Loader. |  |
+| [Add mod loader](#add-mod-loader) | Mod Loader (port of thelink2012's modloader). Put mods in folders under GTASA/modloader/ in internal storage (the first start asks for All files access, which it needs), else under Android/data/com.rockstargames.gtasa/files/modloader/; manage them in Options, Mod Loader. |  |
 | [Improve traffic AI](#improve-traffic-ai) | Real Traffic Fix: traffic uses real physics, slows for cars, walls and steep ground ahead, speeds up on free roads, honks less and keeps slow vehicles in the slow lane. |  |
 | [Raise CPU clocks for late frames](#raise-cpu-clocks-for-late-frames) | Asks Android (13+) to raise CPU clocks when frames run late. | • Target frame rate |
 | [Raise game limits](#raise-game-limits) | Open Limit Adjuster: raises the game's pools to PC "unlimited" sizes, so big map and vehicle mods don't crash. |  |
@@ -315,7 +315,9 @@ benchmark. Each patch turns its own part on in `PerfBoost.ini` or `PerfOverlay.i
   `libstd.*.so` plugins to `lib/arm64-v8a/`, and *Add mod loader* calls `Boot.startModloader()` in `GameNative`'s static
   init right after `loadLibrary("Game")` (and removes a `loadLibrary("modloader")` from a build patched by
   modloader-android's `tools/patch_apk.sh`). Its mods go in `assets/gtade/files/`, which `Boot` copies, at any depth,
-  to `Android/data/com.rockstargames.gtasa/files/` before loading `libmodloader.so`. An `.ini` line ending in
+  to `Android/data/com.rockstargames.gtasa/files/` before loading `libmodloader.so`, or to `GTASA/` in internal
+  storage once the game has All files access (the patch adds the permission; the first start without it opens its
+  page), which `libmodloader.so` then reads. The first start with it moves `modloader/` there from Android/data. An `.ini` line ending in
   `; set by the patch` takes the patch's value at every re-patch. The plugins find the game's code by `libGame.so`'s
   exported symbols and by instruction patterns, never by address. Sources: `native/sa/build.sh` builds them from
   modloader-android, PerfOverlay-Android and PerfBoost-Android; patches in `patches/src/main/kotlin/sa/`.

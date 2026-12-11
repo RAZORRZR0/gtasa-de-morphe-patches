@@ -297,7 +297,7 @@
     },
     {
       "name": "Add mod loader",
-      "description": "Mod Loader (port of thelink2012's modloader). Put mods in folders under Android/data/com.rockstargames.gtasa/files/modloader/; manage them in Options, Mod Loader.",
+      "description": "Mod Loader (port of thelink2012's modloader). Put mods in folders under GTASA/modloader/ in internal storage (the first start asks for All files access, which it needs), else under Android/data/com.rockstargames.gtasa/files/modloader/; manage them in Options, Mod Loader.",
       "default": true,
       "category": null,
       "compatiblePackages": [

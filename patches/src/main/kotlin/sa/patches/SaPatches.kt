@@ -11,6 +11,7 @@ import app.morphe.patcher.patch.ResourcePatchContext
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.intOption
 import app.morphe.patcher.patch.rawResourcePatch
+import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.patch.stringOption
 import app.morphe.patcher.patch.booleanOption
 import com.android.tools.smali.dexlib2.Opcode
@@ -62,14 +63,27 @@ private val modloaderLibrariesPatch = rawResourcePatch {
     }
 }
 
+/** All files access: with it granted (Settings, Apps, the game), the mods live in GTASA/modloader/ in internal storage. */
+private val allFilesAccessPatch = resourcePatch {
+    execute {
+        document("AndroidManifest.xml").use { doc ->
+            val manifest = doc.documentElement
+            val name = "android.permission.MANAGE_EXTERNAL_STORAGE"
+            val perms = doc.getElementsByTagName("uses-permission")
+            if ((0 until perms.length).none { (perms.item(it) as org.w3c.dom.Element).getAttribute("android:name") == name })
+                manifest.insertBefore(doc.createElement("uses-permission").apply { setAttribute("android:name", name) }, manifest.firstChild)
+        }
+    }
+}
+
 @Suppress("unused")
 val modloaderPatch = bytecodePatch(
     name = "Add mod loader",
-    description = "Mod Loader (port of thelink2012's modloader). Put mods in folders under Android/data/com.rockstargames.gtasa/files/modloader/; manage them in Options, Mod Loader.",
+    description = "Mod Loader (port of thelink2012's modloader). Put mods in folders under GTASA/modloader/ in internal storage (the first start asks for All files access, which it needs), else under Android/data/com.rockstargames.gtasa/files/modloader/; manage them in Options, Mod Loader.",
     default = true,
 ) {
     compatibleWith(GTASA_CLASSIC)
-    dependsOn(modloaderLibrariesPatch, extractNativeLibsPatch)
+    dependsOn(modloaderLibrariesPatch, extractNativeLibsPatch, allFilesAccessPatch)
     extendWith("extensions/extension.mpe")
 
     execute {
