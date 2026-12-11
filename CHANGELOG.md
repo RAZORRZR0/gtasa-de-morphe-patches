@@ -1,3 +1,9 @@
+## [1.8.0-dev.6](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.8.0-dev.5...v1.8.0-dev.6) (2026-12-11)
+
+### ✨ New Features
+
+* GTA: SA classic 2.11: CLEO 5 opcodes, PC scripts, audio streams and an ini editor ([feebff2](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/feebff23ff729fba269da042e188e127cf01ecbd))
+
 ## [1.8.0-dev.5](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.8.0-dev.4...v1.8.0-dev.5) (2026-12-11)
 
 ### ✨ New Features
