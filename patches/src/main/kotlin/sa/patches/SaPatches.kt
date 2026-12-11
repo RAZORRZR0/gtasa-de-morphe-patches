@@ -266,7 +266,10 @@ val limitAdjusterPatch = rawResourcePatch(
 @Suppress("unused")
 val cleoPatch = rawResourcePatch(
     name = "Add CLEO script support",
-    description = "CLEO Android ported to 2.11, with all CLEO+ opcodes built in: runs .csa and .csi scripts from modloader/CLEO/, with the swipe-down CLEO menu. Adds the car spawner and cheats menu scripts.",
+    description = "CLEO Android ported to 2.11, with the CLEO 4 and all CLEO+ opcodes built in: runs .csa and .csi scripts from modloader/CLEO/. " +
+        "Swipe down or tap the CLEO tab for the script menu; tap a script to start it, tap again to stop it. " +
+        "Adds the SA scripts ported to 2.11: car balance, car boost, car spawn, cheats, fight master, first person driving, flying, " +
+        "invincibility, jetpack, mission selector, open houses, passenger, regen and stats.",
     default = false,
 ) {
     compatibleWith(GTASA_CLASSIC)
@@ -274,7 +277,13 @@ val cleoPatch = rawResourcePatch(
     execute {
         addMod(
             "CLEO", "libCLEO.so" to "libCLEO.so",
-            *listOf("gtasa.carspawn.csi", "gtasa.carspawn.fxt", "gtasa.cheats.csi", "gtasa.cheats.fxt").map { it to "cleo/$it" }.toTypedArray(),
+            *listOf(
+                "gtasa.car_balance.csi", "gtasa.car_boost.csi", "gtasa.car_spawn.csi", "gtasa.car_spawn.fxt",
+                "gtasa.cheats.csi", "gtasa.cheats.fxt", "gtasa.fight_master.csi",
+                "gtasa.first_person_driving.csi", "gtasa.first_person_driving.fxt", "gtasa.flying.csi",
+                "gtasa.invincibility.csi", "gtasa.jetpack.csi", "gtasa.mission_selector.csi", "gtasa.mission_selector.fxt",
+                "gtasa.openhouses.csi", "gtasa.passenger.csi", "gtasa.passenger.fxt", "gtasa.regen.csi", "gtasa.stats.csi",
+            ).map { it to "cleo/$it" }.toTypedArray(),
         )
     }
 }
