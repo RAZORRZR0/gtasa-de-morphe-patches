@@ -43,7 +43,7 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 > Morphe Manager shows the patches as new: check your selection once before patching.
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.8.0-dev.8](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/releases/tag/v1.8.0-dev.8)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;26 patches total
+> **[v1.8.0-dev.9](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/releases/tag/v1.8.0-dev.9)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;27 patches total
 <details open>
 <summary>📦 GTA: SA&nbsp;&nbsp;•&nbsp;&nbsp;10 patches</summary>
 <br>
@@ -71,7 +71,7 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 </details>
 
 <details open>
-<summary>📦 GTA: SA (classic)&nbsp;&nbsp;•&nbsp;&nbsp;13 patches</summary>
+<summary>📦 GTA: SA (classic)&nbsp;&nbsp;•&nbsp;&nbsp;14 patches</summary>
 <br>
 
 **Package name:** `com.rockstargames.gtasa`
@@ -84,7 +84,7 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Add CLEO script support](#add-cleo-script-support) | CLEO Android ported to 2.11, with the CLEO 4, CLEO 5 and all CLEO+ opcodes built in: runs .csa and .csi scripts, and PC .cs scripts, from modloader/CLEO/. Swipe down or tap the CLEO tab for the script menu; tap a script to start it, tap again to stop it. Adds the SA scripts ported to 2.11: car balance, car boost, car spawn, cheats, fight master, first person driving, flying, invincibility, jetpack, mission selector, open houses, passenger, regen and stats. |  |
-| [Add PS2 graphics](#add-ps2-graphics) | SkyGFX: PS2 shaders, lighting, sun, colour filter and glow. Filter and glow need Effects on High. |  |
+| [Add PS2 graphics](#add-ps2-graphics) | SkyGFX: PS2 shaders, lighting, sun, colour filter and glow, real-time sun and moon shadows, and street lamps that light the world and cast shadows. Filter and glow need Effects on High; tune or turn off each part in SkyGFX/skygfx.ini. |  |
 | [Add benchmark mode](#add-benchmark-mode) | At every start, flies the player from Grove Street to San Fierro and shows average FPS, 1% low and stutters. Results go to PerfOverlay/Benchmark.txt. | • Speed<br>• Start delay |
 | [Add distant lights](#add-distant-lights) | Project2DFX: lamps and traffic lights visible to the horizon, longer view and draw distance. Costs FPS: the game and render threads are about 20% busier; lower the distances in SALodLights.ini for more FPS. |  |
 | [Add extra map props](#add-extra-map-props) | Project Props 4: thousands of props across the map. Downloads 90 MB while patching, so it needs internet. Needs Raise game limits. |  |
@@ -95,6 +95,7 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 | [Show performance overlay](#show-performance-overlay) | RTSS-style overlay: FPS, frame time, lows, graph, CPU, RAM, battery, temperature. Edit PerfOverlay.ini to change it. | • Position<br>• Text size<br>• Frame time graph<br>• CPU, RAM, battery and temperature |
 | [Speed up rendering](#speed-up-rendering) | Lock-free render queue, no redundant eglMakeCurrent, RwIm3D drawn in bulk, car reflections redrawn every second frame. Benchmark: 41.7 to 68.8 FPS average. |  |
 | [Unlock 60 FPS](#unlock-60-fps) | Stops the game from locking itself to 30 FPS after a few minutes under 50 FPS. | • Frame limiter |
+| [Use PC loading screens](#use-pc-loading-screens) | Loading screens as on PC: the game's pictures one after another in a random order, crossfading from one to the next. |  |
 | [Use PS2 weather colours](#use-ps2-weather-colours) | PS2 1.03 time cycle (sky, light, fog, water colours) and seabed. Made for Add PS2 graphics. |  |
 
 </details>

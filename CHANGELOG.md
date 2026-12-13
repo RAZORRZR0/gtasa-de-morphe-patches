@@ -1,3 +1,9 @@
+## [1.8.0-dev.9](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.8.0-dev.8...v1.8.0-dev.9) (2026-12-13)
+
+### ✨ New Features
+
+* GTA: SA classic 2.11: real-time shadows and lamp lighting in SkyGFX, and PC loading screens ([4ac7146](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/4ac714663bb3120fe47adad9dfa0a9e173be06e6))
+
 ## [1.8.0-dev.8](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.8.0-dev.7...v1.8.0-dev.8) (2026-12-11)
 
 ### ✨ New Features
