@@ -58,6 +58,14 @@ mod "${LIMITADJUSTER:-$ROOT/sa211/git/III.VC.SA.LimitAdjuster-Android}" . libIII
 mod "${PROJECT2DFX:-$ROOT/sa211/git/Project2DFX-Android}" . libSALodLights.so
 git -C "${PROJECT2DFX:-$ROOT/sa211/git/Project2DFX-Android}" show HEAD:data/SALodLights.dat > "$OUT/SALodLights.dat"
 mod "${SKYGFX:-$ROOT/sa211/skygfx-android}" . libskygfx.so
+# Its default skygfx.ini (kDefaults in src/main.cpp, as the plugin writes it), so the patch can set keys in it
+git -C "${SKYGFX:-$ROOT/sa211/skygfx-android}" show HEAD:src/main.cpp | python3 -c '
+import re, sys
+body = re.search(r"kDefaults\[\]\s*=\s*\{(.*?)\n\s*\};", sys.stdin.read(), re.S).group(1)
+text = "[SkyGfx]\n"
+for e in re.findall(r"\{\s*\"\w+\",\s*((?:\"(?:[^\"\\]|\\.)*\"\s*)+)\}", body):
+    text += "".join(bytes(m, "utf-8").decode("unicode_escape") for m in re.findall(r"\"((?:[^\"\\]|\\.)*)\"", e))
+open(sys.argv[1], "w").write(text)' "$OUT/skygfx.ini"
 mod "${PCLOADINGSCREEN:-$ROOT/sa211/git/PCLoadingScreen-Android}" . libPCLoadingScreen.so
 mod "${CLEO:-$ROOT/sa211/git/CLEO-ANDROID}" . libCLEO.so
 mod "${REALTRAFFICFIX:-$ROOT/sa211/git/real-traffic-fix-Android}" android libRealTrafficFix.so
