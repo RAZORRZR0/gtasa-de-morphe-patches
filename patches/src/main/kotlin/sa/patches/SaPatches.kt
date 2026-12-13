@@ -327,12 +327,23 @@ val project2dfxPatch = rawResourcePatch(
 @Suppress("unused")
 val skygfxPatch = rawResourcePatch(
     name = "Add PS2 graphics",
-    description = "SkyGFX: PS2 shaders, lighting, sun, colour filter and glow. Filter and glow need Effects on High.",
+    description = "SkyGFX: PS2 shaders, lighting, sun, colour filter and glow, real-time sun and moon shadows, and street lamps that light the world and cast shadows. Filter and glow need Effects on High; tune or turn off each part in SkyGFX/skygfx.ini.",
     default = true,
 ) {
     compatibleWith(GTASA_CLASSIC)
     dependsOn(modloaderPatch, modloaderLibrariesPatch)
     execute { addMod("SkyGFX", "libskygfx.so" to "libskygfx.so") }
+}
+
+@Suppress("unused")
+val pcLoadingScreenPatch = rawResourcePatch(
+    name = "Use PC loading screens",
+    description = "Loading screens as on PC: the game's pictures one after another in a random order, crossfading from one to the next.",
+    default = true,
+) {
+    compatibleWith(GTASA_CLASSIC)
+    dependsOn(modloaderPatch, modloaderLibrariesPatch)
+    execute { addMod("PCLoadingScreen", "libPCLoadingScreen.so" to "libPCLoadingScreen.so") }
 }
 
 @Suppress("unused")

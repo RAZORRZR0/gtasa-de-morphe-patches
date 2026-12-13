@@ -7,6 +7,7 @@
 #   LIMITADJUSTER  github.com/RAZORRZR0/III.VC.SA.LimitAdjuster-Android   (git/III.VC.SA.LimitAdjuster-Android)
 #   PROJECT2DFX    Project2DFX-Android                                    (git/Project2DFX-Android)
 #   SKYGFX         skygfx-android                                         (skygfx-android)
+#   PCLOADINGSCREEN PCLoadingScreen-Android                               (git/PCLoadingScreen-Android)
 #   PROJECTPROPS   github.com/RAZORRZR0/Project-Props-Android             (git/Project-Props-Android)
 #   CLEO           github.com/RAZORRZR0/CLEO-ANDROID                      (git/CLEO-ANDROID)
 #   REALTRAFFICFIX github.com/RAZORRZR0/real-traffic-fix                  (git/real-traffic-fix-Android)
@@ -57,6 +58,7 @@ mod "${LIMITADJUSTER:-$ROOT/sa211/git/III.VC.SA.LimitAdjuster-Android}" . libIII
 mod "${PROJECT2DFX:-$ROOT/sa211/git/Project2DFX-Android}" . libSALodLights.so
 git -C "${PROJECT2DFX:-$ROOT/sa211/git/Project2DFX-Android}" show HEAD:data/SALodLights.dat > "$OUT/SALodLights.dat"
 mod "${SKYGFX:-$ROOT/sa211/skygfx-android}" . libskygfx.so
+mod "${PCLOADINGSCREEN:-$ROOT/sa211/git/PCLoadingScreen-Android}" . libPCLoadingScreen.so
 mod "${CLEO:-$ROOT/sa211/git/CLEO-ANDROID}" . libCLEO.so
 mod "${REALTRAFFICFIX:-$ROOT/sa211/git/real-traffic-fix-Android}" android libRealTrafficFix.so
 PROPS="${PROJECTPROPS:-$ROOT/sa211/git/Project-Props-Android}"
