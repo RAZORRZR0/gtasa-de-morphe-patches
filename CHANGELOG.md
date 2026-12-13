@@ -1,3 +1,9 @@
+## [1.8.0-dev.10](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.8.0-dev.9...v1.8.0-dev.10) (2026-12-13)
+
+### ✨ New Features
+
+* patches named after their projects, shorter descriptions, SkyGFX experimental shadows option ([7a716da](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/7a716daf022793322204f7d86f8923dccdb4b7f7))
+
 ## [1.8.0-dev.9](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.8.0-dev.8...v1.8.0-dev.9) (2026-12-13)
 
 ### ✨ New Features

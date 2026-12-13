@@ -43,7 +43,7 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 > Morphe Manager shows the patches as new: check your selection once before patching.
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.8.0-dev.9](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/releases/tag/v1.8.0-dev.9)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;27 patches total
+> **[v1.8.0-dev.10](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/releases/tag/v1.8.0-dev.10)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;27 patches total
 <details open>
 <summary>📦 GTA: SA&nbsp;&nbsp;•&nbsp;&nbsp;10 patches</summary>
 <br>
@@ -57,16 +57,16 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Add CLEO script support](#add-cleo-script-support) | Adds CLEO Android 2.0.1, which runs CLEO scripts with the swipe-down CLEO menu. Installs 14 GTA SA scripts in Android/data/com.rockstargames.gtasa.de/cleo/; the .csa ones, such as invincibility and regeneration, always run, so delete the ones you don't want. |  |
-| [Add PS2 graphics](#add-ps2-graphics) | Adds SkyGfx: PS2 colours and timecyc, radiosity, distant lamp coronas and post effects, the PC graphics settings the phone menu hides (draw distance, shadows, anti-aliasing and more), a 60 FPS / unlimited frame rate option and AMD FSR 1 upscaling. |  |
-| [Add blowing litter](#add-blowing-litter) | Adds Rubbish-DE by H4V3NART: loose litter on the streets that blows around when vehicles pass. Builds its model pak from the game's own files at the first start, so no game files are shipped. |  |
-| [Add extra map props](#add-extra-map-props) | Adds about 16,000 map props from Project Props 4 by user-grinch. Downloads the placements from github.com/user-grinch/Project-Props while patching, so it needs internet. |  |
-| [Add mod menu](#add-mod-menu) | Adds ModMenu, an in-game menu that changes the settings of the other mods while playing. |  |
-| [Add online co-op](#add-online-co-op) | Adds SA:COOP DE, which lets two to four players play the story together over the network. A phone joins a PC or phone host and hosts other phones; the SA:COOP button at the top of the screen opens it. Installs its animation packs in Android/data/com.rockstargames.gtasa.de/coop/packs/. |  |
-| [Add quality-of-life tools](#add-quality-of-life-tools) | Adds QoL: save anywhere, teleport to the map waypoint, keep weapons after death or arrest, auto-reload when switching weapons, a HUD toggle for screenshots and pedestrian and traffic density, and skips the startup logos, legal and privacy screens. Its settings are on the pause menu's mods page. |  |
-| [Fix prop physics](#fix-prop-physics) | Adds GTA Prop Fix, which restores the original game's physics for knocked-over props: lamp posts, traffic lights, signs, bins and hydrants fall and roll with world and car collision instead of DE's physics, and broken pieces land on the ground instead of falling through the map. |  |
-| [Load pak mods](#load-pak-mods) | Loads Unreal .pak mod files from Android/data/com.rockstargames.gtasa.de/paks/ when the game starts, above the game's own paks, so PC Definitive Edition pak mods work as-is. Copy the .pak files there and restart the game. |  |
-| [Play loading screen music](#play-loading-screen-music) | Plays one of the game's eight loading-screen themes while a save loads, like the PC SALoadingMusic mod. |  |
+| [CLEO](#cleo) | CLEO Android 2.0.1 with the swipe-down script menu. Installs 14 SA scripts in Android/data/com.rockstargames.gtasa.de/cleo/; the .csa ones (invincibility, regeneration and more) always run, so delete those you don't want. |  |
+| [GTA Prop Fix](#gta-prop-fix) | Original game physics for knocked-over props: lamp posts, traffic lights, signs, bins and hydrants fall and roll with collision, and broken pieces stop falling through the map. |  |
+| [ModMenu](#modmenu) | In-game menu that changes the other mods' settings while playing. |  |
+| [Pak Loader](#pak-loader) | Loads Unreal .pak mods from Android/data/com.rockstargames.gtasa.de/paks/ above the game's own, so PC Definitive Edition pak mods work as-is. |  |
+| [Project Props](#project-props) | About 16,000 map props from Project Props 4 by user-grinch, downloaded from GitHub while patching (needs internet). |  |
+| [QoL](#qol) | Save anywhere, teleport to waypoint, keep weapons after death or arrest, auto-reload, HUD toggle, ped and traffic density, skip startup logos. Settings on the pause menu's mods page. |  |
+| [Rubbish-DE](#rubbish-de) | Litter by H4V3NART that blows around when vehicles pass. Builds its pak from the game's own files at the first start. |  |
+| [SA:COOP DE](#sa-coop-de) | Two to four players play the story together online. A phone joins a PC or phone host, or hosts phones; open it with the SA:COOP button at the top of the screen. |  |
+| [SALoadingMusic](#saloadingmusic) | Plays one of the game's eight loading-screen themes while a save loads, as the PC mod does. |  |
+| [SkyGFX](#skygfx) | PS2 colours and timecyc, radiosity, distant lamp coronas and post effects, the hidden PC graphics settings (draw distance, shadows, anti-aliasing), 60 FPS or unlimited frame rate and AMD FSR 1. |  |
 
 </details>
 
@@ -83,20 +83,20 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Add CLEO script support](#add-cleo-script-support) | CLEO Android ported to 2.11, with the CLEO 4, CLEO 5 and all CLEO+ opcodes built in: runs .csa and .csi scripts, and PC .cs scripts, from modloader/CLEO/. Swipe down or tap the CLEO tab for the script menu; tap a script to start it, tap again to stop it. Adds the SA scripts ported to 2.11: car balance, car boost, car spawn, cheats, fight master, first person driving, flying, invincibility, jetpack, mission selector, open houses, passenger, regen and stats. |  |
-| [Add PS2 graphics](#add-ps2-graphics) | SkyGFX: PS2 shaders, lighting, sun, colour filter and glow, real-time sun and moon shadows, and street lamps that light the world and cast shadows. Filter and glow need Effects on High; tune or turn off each part in SkyGFX/skygfx.ini. |  |
-| [Add benchmark mode](#add-benchmark-mode) | At every start, flies the player from Grove Street to San Fierro and shows average FPS, 1% low and stutters. Results go to PerfOverlay/Benchmark.txt. | • Speed<br>• Start delay |
-| [Add distant lights](#add-distant-lights) | Project2DFX: lamps and traffic lights visible to the horizon, longer view and draw distance. Costs FPS: the game and render threads are about 20% busier; lower the distances in SALodLights.ini for more FPS. |  |
-| [Add extra map props](#add-extra-map-props) | Project Props 4: thousands of props across the map. Downloads 90 MB while patching, so it needs internet. Needs Raise game limits. |  |
-| [Add mod loader](#add-mod-loader) | Mod Loader (port of thelink2012's modloader). Put mods in folders under GTASA/modloader/ in internal storage (the first start asks for All files access, which it needs), else under Android/data/com.rockstargames.gtasa/files/modloader/; manage them in Options, Mod Loader. |  |
-| [Improve traffic AI](#improve-traffic-ai) | Real Traffic Fix: traffic uses real physics, slows for cars, walls and steep ground ahead, speeds up on free roads, honks less and keeps slow vehicles in the slow lane. |  |
-| [Raise CPU clocks for late frames](#raise-cpu-clocks-for-late-frames) | Asks Android (13+) to raise CPU clocks when frames run late. | • Target frame rate |
-| [Raise game limits](#raise-game-limits) | Open Limit Adjuster: raises the game's pools to PC "unlimited" sizes, so big map and vehicle mods don't crash. |  |
-| [Show performance overlay](#show-performance-overlay) | RTSS-style overlay: FPS, frame time, lows, graph, CPU, RAM, battery, temperature. Edit PerfOverlay.ini to change it. | • Position<br>• Text size<br>• Frame time graph<br>• CPU, RAM, battery and temperature |
-| [Speed up rendering](#speed-up-rendering) | Lock-free render queue, no redundant eglMakeCurrent, RwIm3D drawn in bulk, car reflections redrawn every second frame. Benchmark: 41.7 to 68.8 FPS average. |  |
-| [Unlock 60 FPS](#unlock-60-fps) | Stops the game from locking itself to 30 FPS after a few minutes under 50 FPS. | • Frame limiter |
-| [Use PC loading screens](#use-pc-loading-screens) | Loading screens as on PC: the game's pictures one after another in a random order, crossfading from one to the next. |  |
-| [Use PS2 weather colours](#use-ps2-weather-colours) | PS2 1.03 time cycle (sky, light, fog, water colours) and seabed. Made for Add PS2 graphics. |  |
+| [CLEO](#cleo) | CLEO Android for 2.11 with CLEO 4, CLEO 5 and CLEO+ opcodes: runs .csa, .csi and PC .cs scripts from modloader/CLEO/. Swipe down for the script menu. Includes 14 ported SA scripts: cheats, car spawn, jetpack, flying, mission selector and more. |  |
+| [Limit Adjuster](#limit-adjuster) | Open Limit Adjuster: PC "unlimited" pool sizes, so big map and vehicle mods don't crash. |  |
+| [Mod Loader](#mod-loader) | Loads mods from folders in GTASA/modloader/ in internal storage (asks for All files access) or Android/data/com.rockstargames.gtasa/files/modloader/. Manage them in Options, Mod Loader. |  |
+| [PC Loading Screen](#pc-loading-screen) | PC-style loading screens: the game's pictures in a random order, crossfading. |  |
+| [PS2 Timecyc](#ps2-timecyc) | PS2 1.03 time cycle (sky, light, fog and water colours) and seabed. Made for SkyGFX. |  |
+| [PerfBoost: 60 FPS](#perfboost-60-fps) | Stops the game dropping to 30 FPS after a few minutes under 50 FPS. | • Frame limiter |
+| [PerfBoost: CPU boost](#perfboost-cpu-boost) | Asks Android 13+ to raise CPU clocks when frames run late. | • Target frame rate |
+| [PerfBoost: Fast rendering](#perfboost-fast-rendering) | Lock-free render queue, bulk RwIm3D drawing, car reflections every second frame. Benchmark: 41.7 to 68.8 FPS average. |  |
+| [PerfOverlay](#perfoverlay) | RTSS-style overlay: FPS, frame time, lows, graph, CPU, GPU, RAM, battery and temperatures. Settings in PerfOverlay.ini. | • Position<br>• Text size<br>• Frame time graph<br>• CPU, RAM, battery and temperature |
+| [PerfOverlay: Benchmark](#perfoverlay-benchmark) | At every start, flies from Grove Street to San Fierro and shows average FPS, 1% low and stutters. Saved to PerfOverlay/Benchmark.txt. | • Speed<br>• Start delay |
+| [Project Props](#project-props) | Project Props 4: thousands of props across the map. Downloads 90 MB while patching (needs internet). Needs Limit Adjuster. |  |
+| [Project2DFX](#project2dfx) | Lamps and traffic lights visible to the horizon and a longer draw distance. Costs about 20% CPU; lower the distances in SALodLights.ini for more FPS. |  |
+| [Real Traffic Fix](#real-traffic-fix) | Traffic with real physics: slows for cars, walls and slopes ahead, speeds up on free roads, honks less and keeps slow vehicles in the slow lane. |  |
+| [SkyGFX](#skygfx) | PS2 shaders, lighting, sun, colour filter and glow (filter and glow need Effects on High). Settings in SkyGFX/skygfx.ini. | • Experimental shadows |
 
 </details>
 
@@ -113,9 +113,9 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Add cheat menu](#add-cheat-menu) | Adds a MOD button that opens a cheat menu over the running game: god mode, infinite ammo, never wanted, one-hit kills, money, weapons, a vehicle spawner sorted by class, indestructible vehicle, nitro, time, weather, traffic and pedestrian density, freezing mission timers and teleporting to the map waypoint. |  |
-| [Download HD texture pack](#download-hd-texture-pack) | The first time the game opens without the HD textures, offers to download them (965 MB, AI-upscaled 3D world and 2D art, from github.com/RAZORRZR0/ctw-packs). Interrupted downloads resume. |  |
-| [Load texture and radio packs](#load-texture-and-radio-packs) | Loads texture packs (DXT.bin, CTWHD.bin) and radio stations (radio/*.mp3, names.txt, station logos) from Android/data/com.rockstargames.gtactw/files/ when the game starts. With the cheat menu, its Packs tab imports radio stations from a zip or folder, converting the PSP version's .AT3 files on the phone; the GTA IV radio mod for the PSP version also gets its station names and logos. No music is included. |  |
+| [CTW Menu](#ctw-menu) | A MOD button with a cheat menu: god mode, infinite ammo, never wanted, one-hit kills, money, weapons, vehicle spawner, nitro, time, weather, density, mission timer freeze and waypoint teleport. |  |
+| [CTW Packs](#ctw-packs) | Loads texture packs (DXT.bin, CTWHD.bin) and radio stations (radio/*.mp3, names.txt, logos) from Android/data/com.rockstargames.gtactw/files/. CTW Menu's Packs tab imports stations, converting PSP .AT3 files. No music included. |  |
+| [CTW Packs: HD textures](#ctw-packs-hd-textures) | Offers to download the HD texture pack (965 MB, AI-upscaled world and 2D art) when it is missing. Downloads resume. |  |
 
 </details>
 
