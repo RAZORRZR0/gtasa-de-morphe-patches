@@ -240,7 +240,7 @@ For `com.rockstargames.gtasa` **2.11.311** (arm64), the full single APK (about 2
 
 | Patch | Default | What it does |
 |---|---|---|
-| **Add mod loader** | on | [Mod Loader for Android](https://github.com/RAZORRZR0/modloader-android), a port of thelink2012's modloader. Mods go in folders under `files/modloader/`; Options → Mod Loader turns them on and off. |
+| **Add mod loader** | on | [Mod Loader for Android](https://github.com/RAZORRZR0/modloader-android), a port of thelink2012's modloader. Mods go in folders under `files/modloader/`; Options → Mod Loader turns them on and off. AML mods (`.so`) load too. |
 | **Speed up rendering** | on | The render queue runs without a lock, and the render thread skips `eglMakeCurrent` when its context is already current (the driver submits GPU work on each call). The game thread also queues without the lock, RwIm3D's triangles (water, shadows, clouds, distant cars) reach the GL emulation in bulk instead of a call per vertex, and the car paint's reflection map is redrawn every second frame (`ReflectionsEvery` in PerfBoost.ini; 1 restores the game's every frame). Benchmark flight: **41.7 → 68.8 FPS** average, frames over 50 ms 62 → 13. |
 | **Unlock 60 FPS** | on | Stops the game from locking itself to 30 FPS. Option: limiter off, on, or as unpatched. |
 | **Raise CPU clocks for late frames** | on | Android performance hint (13+): higher CPU clocks when frames run late. Option: target 60, 45 or 30 FPS. |

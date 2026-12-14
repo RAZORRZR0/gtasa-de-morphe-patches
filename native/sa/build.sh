@@ -24,7 +24,7 @@ mkdir -p "$OUT/modloader"
 echo "== modloader ($MODLOADER)"
 "$MODLOADER/build.sh"
 rm -f "$OUT"/modloader/*.so
-cp "$MODLOADER"/build/libmodloader.so "$MODLOADER"/build/libstd.*.so "$MODLOADER"/build/libshadowhook_nothing.so "$OUT/modloader/"
+cp "$MODLOADER"/build/libmodloader.so "$MODLOADER"/build/libstd.*.so "$MODLOADER"/build/libAML.so "$MODLOADER"/build/libshadowhook_nothing.so "$OUT/modloader/"
 
 plugin() {  # plugin <repo> <name>: builds lib<name>.so and its default <name>.ini
     echo "== $2 ($1)"
