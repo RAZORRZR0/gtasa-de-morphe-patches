@@ -1,3 +1,9 @@
+## [1.9.0-dev.1](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.8.0...v1.9.0-dev.1) (2026-12-14)
+
+### ✨ New Features
+
+* classic SA mod loader runs AML mods (Mod Loader v0.4.1-dev.1, adds libAML.so) ([73bc41f](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/73bc41f367c036007f98e4326307e0cfb52ca03d))
+
 ## [1.8.0](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.7.0...v1.8.0) (2026-12-13)
 
 ### ✨ New Features
