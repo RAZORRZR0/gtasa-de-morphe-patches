@@ -281,8 +281,9 @@ benchmark. Each patch turns its own part on in `PerfBoost.ini` or `PerfOverlay.i
 - **Classic SA mods** (ported to 2.11 by RAZORRZR0): Open Limit Adjuster by ThirteenAG and the
   [GTAmodding](https://github.com/GTAmodding/III.VC.SA.LimitAdjuster) community (MIT);
   [Project2DFX](https://github.com/ThirteenAG/III.VC.SA.IV.Project2DFX) by ThirteenAG (GPL-3.0);
-  [Real Traffic Fix](https://github.com/JuniorDjjr/real-traffic-fix) by Junior_Djjr (MIT); SkyGFX from aap's
-  [skygfx](https://github.com/aap/skygfx) and JuniorDjjr's SkyGfx Extended; the PS2 time cycle and seabed are from GTA:
+  [Real Traffic Fix](https://github.com/JuniorDjjr/real-traffic-fix) by Junior_Djjr (MIT); [SkyGFX](https://github.com/RAZORRZR0/SkyGFX-Android)
+  from RusJJ's [SkyGfxMobile](https://github.com/Jwkddj/GTASA_SkyGfxMobile) (MIT), aap's
+  [skygfx](https://github.com/aap/skygfx) (MIT) and JuniorDjjr's SkyGfx Extended; the PS2 time cycle and seabed are from GTA:
   San Andreas for PS2 1.03 (Rockstar Games), extracted by Kevin.
 - **Proper Vehicle Damage** (PC, GTA III, Vice City and San Andreas): the mod by **Jéssica Natália**
   ([Patreon](https://www.patreon.com/jessica_natalia)). Android port: RAZORRZR0.

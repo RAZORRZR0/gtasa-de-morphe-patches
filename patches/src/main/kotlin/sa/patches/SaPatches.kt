@@ -117,7 +117,8 @@ private fun ResourcePatchContext.setIni(path: String, vararg values: Pair<String
     for ((key, value) in values) {
         val line = Regex("(?m)^$key *=.*$")
         if (!line.containsMatchIn(ini)) throw PatchException("${file.name} has no $key")
-        ini = ini.replace(line, "$key = $value $SET_BY_PATCH")
+        // the {...} list of choices stays: Mod Loader's settings editor reads it
+        ini = ini.replace(line) { old -> "$key = $value $SET_BY_PATCH" + (Regex("\\{.*\\}").find(old.value)?.let { " ${it.value}" } ?: "") }
     }
     file.writeText(ini)
 }
@@ -349,7 +350,7 @@ val project2dfxPatch = rawResourcePatch(
 @Suppress("unused")
 val skygfxPatch = rawResourcePatch(
     name = "SkyGFX",
-    description = "PS2 shaders, lighting, sun, colour filter and glow (filter and glow need Effects on High). Settings in SkyGFX/skygfx.ini.",
+    description = "PS2 shaders, lighting, sun, colour filter and glow, plus volumetric clouds, sun rays, wet roads and better water (most need Effects on High). Settings in SkyGFX/skygfx.ini.",
     default = true,
 ) {
     compatibleWith(GTASA_CLASSIC)
@@ -360,9 +361,16 @@ val skygfxPatch = rawResourcePatch(
         title = "Experimental shadows",
         description = "Real-time sun and moon shadows, and street lamps that light the world and cast shadows. Heavy on the GPU: lower FPS, more heat and battery drain, and a hot phone throttles. Needs OpenGL ES 3.",
     )
+    val preset by stringOption(
+        key = "preset",
+        default = "high",
+        values = mapOf("High" to "high", "Medium" to "medium", "Low" to "low"),
+        title = "Graphics preset",
+        description = "Medium and Low run faster: fewer lamps and lamp shadows, simpler shadow edges and clouds. Low also turns off ambient occlusion and the sharp close-up shadows. Can be changed in the game: Preset in SkyGFX/skygfx.ini.",
+    )
     execute {
         addMod("SkyGFX", "libskygfx.so" to "libskygfx.so", "skygfx.ini" to "skygfx.ini")
-        setIni("$MODS/SkyGFX/skygfx.ini", "Shadows" to (if (shadows == true) 1 else 0))
+        setIni("$MODS/SkyGFX/skygfx.ini", "Shadows" to (if (shadows == true) 1 else 0), "Preset" to (preset ?: "high"))
     }
 }
 
