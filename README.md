@@ -277,6 +277,8 @@ benchmark. Each patch turns its own part on in `PerfBoost.ini` or `PerfOverlay.i
   [Real Traffic Fix](https://github.com/JuniorDjjr/real-traffic-fix) by Junior_Djjr (MIT); SkyGFX from aap's
   [skygfx](https://github.com/aap/skygfx) and JuniorDjjr's SkyGfx Extended; the PS2 time cycle and seabed are from GTA:
   San Andreas for PS2 1.03 (Rockstar Games), extracted by Kevin.
+- **Proper Vehicle Damage** (PC, GTA III, Vice City and San Andreas): the mod by **Jéssica Natália**
+  ([Patreon](https://www.patreon.com/jessica_natalia)). Our Android port of it is not part of these patches.
 - **AMD FidelityFX Super Resolution 1** (FSR in *Add PS2 graphics*): AMD, MIT license.
 - **SA:COOP** (*Add online co-op*): the original co-op mod and its animation packs by
   [Karimov-Akbar](https://github.com/Karimov-Akbar/sa-coop) (MIT); Definitive Edition port:
