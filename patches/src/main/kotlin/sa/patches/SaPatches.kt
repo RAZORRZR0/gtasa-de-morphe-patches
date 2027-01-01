@@ -331,7 +331,7 @@ val skygfxPatch = rawResourcePatch(
     dependsOn(modloaderPatch, modloaderLibrariesPatch)
     val shadows by booleanOption(
         key = "experimentalShadows",
-        default = false,
+        default = true,
         title = "Experimental shadows",
         description = "Real-time sun and moon shadows, and street lamps that light the world and cast shadows. Heavy on the GPU: lower FPS, more heat and battery drain, and a hot phone throttles. Needs OpenGL ES 3.",
     )
