@@ -43,7 +43,7 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 > Morphe Manager shows the patches as new: check your selection once before patching.
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.9.0-dev.5](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/releases/tag/v1.9.0-dev.5)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;29 patches total
+> **[v1.9.0-dev.6](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/releases/tag/v1.9.0-dev.6)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;29 patches total
 <details open>
 <summary>📦 GTA: SA&nbsp;&nbsp;•&nbsp;&nbsp;10 patches</summary>
 <br>
@@ -98,7 +98,7 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 | [Project2DFX](#project2dfx) | Lamps and traffic lights visible to the horizon and a longer draw distance. Costs about 20% CPU; lower the distances in SALodLights.ini for more FPS. |  |
 | [Proper Vehicle Damage](#proper-vehicle-damage) | Soft-body damage: vehicles dent where they are hit, and damage affects driving. Experimental. Settings in Options, Mod Loader. |  |
 | [Real Traffic Fix](#real-traffic-fix) | Traffic with real physics: slows for cars, walls and slopes ahead, speeds up on free roads, honks less and keeps slow vehicles in the slow lane. |  |
-| [SkyGFX](#skygfx) | PS2 shaders, lighting, sun, colour filter and glow (filter and glow need Effects on High). Settings in SkyGFX/skygfx.ini. | • Experimental shadows |
+| [SkyGFX](#skygfx) | PS2 shaders, lighting, sun, colour filter and glow, plus volumetric clouds, sun rays, wet roads and better water (most need Effects on High). Settings in SkyGFX/skygfx.ini. | • Experimental shadows<br>• Graphics preset |
 
 </details>
 

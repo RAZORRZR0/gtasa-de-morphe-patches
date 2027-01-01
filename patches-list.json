@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.9.0-dev.5",
+  "version": "1.9.0-dev.6",
   "patches": [
     {
       "name": "CLEO",
@@ -857,7 +857,7 @@
     },
     {
       "name": "SkyGFX",
-      "description": "PS2 shaders, lighting, sun, colour filter and glow (filter and glow need Effects on High). Settings in SkyGFX/skygfx.ini.",
+      "description": "PS2 shaders, lighting, sun, colour filter and glow, plus volumetric clouds, sun rays, wet roads and better water (most need Effects on High). Settings in SkyGFX/skygfx.ini.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -889,6 +889,19 @@
           "type": "kotlin.Boolean",
           "default": true,
           "values": null
+        },
+        {
+          "key": "preset",
+          "title": "Graphics preset",
+          "description": "Medium and Low run faster: fewer lamps and lamp shadows, simpler shadow edges and clouds. Low also turns off ambient occlusion and the sharp close-up shadows. Can be changed in the game: Preset in SkyGFX/skygfx.ini.",
+          "required": false,
+          "type": "kotlin.String",
+          "default": "high",
+          "values": {
+            "High": "high",
+            "Medium": "medium",
+            "Low": "low"
+          }
         }
       ]
     }

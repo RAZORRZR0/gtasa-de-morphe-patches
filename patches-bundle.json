@@ -1,7 +1,7 @@
 {
-  "created_at": "2027-01-01T14:04:59",
-  "description": "## [1.9.0-dev.5](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.9.0-dev.4...v1.9.0-dev.5) (2027-01-01)\n\n### ✨ New Features\n\n* GTA: SA classic 2.11: CLEO, Free Roam Subtitled and Proper Vehicle Damage on by default ([64ac59c](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/64ac59cd604143eb9ad448c77191662a947e947b))",
-  "download_url": "https://github.com/RAZORRZR0/gtasa-de-morphe-patches/releases/download/v1.9.0-dev.5/patches-1.9.0-dev.5.mpp",
+  "created_at": "2027-01-01T23:21:34",
+  "description": "## [1.9.0-dev.6](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.9.0-dev.5...v1.9.0-dev.6) (2027-01-01)\n\n### ✨ New Features\n\n* GTA: SA classic 2.11: SkyGFX 1.0.0 with better water, wet roads, sun rays, mist, sharper upscaling, colour looks and Low, Medium and High presets ([d2827a3](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/d2827a3eb363e21630244c32be8ae10720e5022e))",
+  "download_url": "https://github.com/RAZORRZR0/gtasa-de-morphe-patches/releases/download/v1.9.0-dev.6/patches-1.9.0-dev.6.mpp",
   "signature_download_url": "",
-  "version": "1.9.0-dev.5"
+  "version": "1.9.0-dev.6"
 }

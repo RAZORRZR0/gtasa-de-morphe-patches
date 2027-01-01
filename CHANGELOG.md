@@ -1,3 +1,9 @@
+## [1.9.0-dev.6](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.9.0-dev.5...v1.9.0-dev.6) (2027-01-01)
+
+### ✨ New Features
+
+* GTA: SA classic 2.11: SkyGFX 1.0.0 with better water, wet roads, sun rays, mist, sharper upscaling, colour looks and Low, Medium and High presets ([d2827a3](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/d2827a3eb363e21630244c32be8ae10720e5022e))
+
 ## [1.9.0-dev.5](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.9.0-dev.4...v1.9.0-dev.5) (2027-01-01)
 
 ### ✨ New Features
