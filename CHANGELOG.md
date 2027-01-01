@@ -1,3 +1,9 @@
+## [1.9.0-dev.4](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.9.0-dev.3...v1.9.0-dev.4) (2027-01-01)
+
+### ✨ New Features
+
+* GTA: SA classic 2.11: Proper Vehicle Damage and Free Roam Subtitled patches, both off by default ([71efac1](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/71efac1f71df535999cda4003615a77fdb232b07))
+
 ## [1.9.0-dev.3](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.9.0-dev.2...v1.9.0-dev.3) (2027-01-01)
 
 ### ✨ New Features

@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.9.0-dev.3",
+  "version": "1.9.0-dev.4",
   "patches": [
     {
       "name": "CLEO",
@@ -127,6 +127,33 @@
           "targets": [
             {
               "version": "4.4.243",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Free Roam Subtitled",
+      "description": "English subtitles for what people say in free roam, and for the police scanner. Settings in CLEO/FreeRoamSub.ini. Needs CLEO.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.rockstargames.gtasa",
+          "name": "GTA: SA (classic)",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1B1B1B",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.11.311",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -616,6 +643,33 @@
       "name": "Project2DFX",
       "description": "Lamps and traffic lights visible to the horizon and a longer draw distance. Costs about 20% CPU; lower the distances in SALodLights.ini for more FPS.",
       "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.rockstargames.gtasa",
+          "name": "GTA: SA (classic)",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1B1B1B",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.11.311",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Proper Vehicle Damage",
+      "description": "Soft-body damage: vehicles dent where they are hit, and damage affects driving. Experimental. Settings in Options, Mod Loader.",
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {

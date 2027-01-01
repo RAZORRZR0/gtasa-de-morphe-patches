@@ -43,7 +43,7 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 > Morphe Manager shows the patches as new: check your selection once before patching.
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.9.0-dev.3](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/releases/tag/v1.9.0-dev.3)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;27 patches total
+> **[v1.9.0-dev.4](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/releases/tag/v1.9.0-dev.4)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;29 patches total
 <details open>
 <summary>📦 GTA: SA&nbsp;&nbsp;•&nbsp;&nbsp;10 patches</summary>
 <br>
@@ -71,7 +71,7 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 </details>
 
 <details open>
-<summary>📦 GTA: SA (classic)&nbsp;&nbsp;•&nbsp;&nbsp;14 patches</summary>
+<summary>📦 GTA: SA (classic)&nbsp;&nbsp;•&nbsp;&nbsp;16 patches</summary>
 <br>
 
 **Package name:** `com.rockstargames.gtasa`
@@ -84,6 +84,7 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [CLEO](#cleo) | CLEO Android for 2.11 with CLEO 4, CLEO 5 and CLEO+ opcodes: runs .csa, .csi and PC .cs scripts from modloader/CLEO/. Swipe down for the script menu. Includes 14 ported SA scripts: cheats, car spawn, jetpack, flying, mission selector and more. |  |
+| [Free Roam Subtitled](#free-roam-subtitled) | English subtitles for what people say in free roam, and for the police scanner. Settings in CLEO/FreeRoamSub.ini. Needs CLEO. |  |
 | [Limit Adjuster](#limit-adjuster) | Open Limit Adjuster: PC "unlimited" pool sizes, so big map and vehicle mods don't crash. |  |
 | [Mod Loader](#mod-loader) | Loads mods from folders in GTASA/modloader/ in internal storage (asks for All files access) or Android/data/com.rockstargames.gtasa/files/modloader/. Manage them in Options, Mod Loader. |  |
 | [PC Loading Screen](#pc-loading-screen) | PC-style loading screens: the game's pictures in a random order, crossfading. |  |
@@ -95,6 +96,7 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 | [PerfOverlay: Benchmark](#perfoverlay-benchmark) | At every start, flies from Grove Street to San Fierro and shows average FPS, 1% low and stutters. Saved to PerfOverlay/Benchmark.txt. | • Speed<br>• Start delay |
 | [Project Props](#project-props) | Project Props 4: thousands of props across the map. Downloads 90 MB while patching (needs internet). Needs Limit Adjuster. |  |
 | [Project2DFX](#project2dfx) | Lamps and traffic lights visible to the horizon and a longer draw distance. Costs about 20% CPU; lower the distances in SALodLights.ini for more FPS. |  |
+| [Proper Vehicle Damage](#proper-vehicle-damage) | Soft-body damage: vehicles dent where they are hit, and damage affects driving. Experimental. Settings in Options, Mod Loader. |  |
 | [Real Traffic Fix](#real-traffic-fix) | Traffic with real physics: slows for cars, walls and slopes ahead, speeds up on free roads, honks less and keeps slow vehicles in the slow lane. |  |
 | [SkyGFX](#skygfx) | PS2 shaders, lighting, sun, colour filter and glow (filter and glow need Effects on High). Settings in SkyGFX/skygfx.ini. | • Experimental shadows |
 
