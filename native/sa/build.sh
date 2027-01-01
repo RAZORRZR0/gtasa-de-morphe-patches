@@ -11,7 +11,9 @@
 #   PROJECTPROPS   github.com/RAZORRZR0/Project-Props-Android             (git/Project-Props-Android)
 #   CLEO           github.com/RAZORRZR0/CLEO-ANDROID                      (git/CLEO-ANDROID)
 #   REALTRAFFICFIX github.com/RAZORRZR0/real-traffic-fix                  (git/real-traffic-fix-Android)
-# PS2Timecyc/ (the PS2 time cycle in the mobile format, and the PS2 seabed) is kept in the resources as it is.
+#   PROPERVEHICLEDAMAGE ProperVehicleDamage-Android                       (git/ProperVehicleDamage-Android)
+# FreeRoamSubtitled/ (Kaizo M's CLEO script, with its PC addresses changed to 2.11's symbols) and
+# PS2Timecyc/ (the PS2 time cycle in the mobile format, and the PS2 seabed) are kept in the resources as they are.
 set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"
 OUT="$HERE/../../patches/src/main/resources/sa"
@@ -69,6 +71,7 @@ open(sys.argv[1], "w").write(text)' "$OUT/skygfx.ini"
 mod "${PCLOADINGSCREEN:-$ROOT/sa211/git/PCLoadingScreen-Android}" . libPCLoadingScreen.so
 mod "${CLEO:-$ROOT/sa211/git/CLEO-ANDROID}" . libCLEO.so
 mod "${REALTRAFFICFIX:-$ROOT/sa211/git/real-traffic-fix-Android}" android libRealTrafficFix.so
+mod "${PROPERVEHICLEDAMAGE:-$ROOT/sa211/git/ProperVehicleDamage-Android}" . libProperVehicleDamage.so
 PROPS="${PROJECTPROPS:-$ROOT/sa211/git/Project-Props-Android}"
 mod "$PROPS" android libProjectProps.so
 # The props themselves are downloaded while patching, from upstream at the commit ProjectPropsData pins: list them

@@ -311,6 +311,31 @@ val realTrafficFixPatch = rawResourcePatch(
 }
 
 @Suppress("unused")
+val freeRoamSubtitledPatch = rawResourcePatch(
+    name = "Free Roam Subtitled",
+    description = "English subtitles for what people say in free roam, and for the police scanner. Settings in CLEO/FreeRoamSub.ini. Needs CLEO.",
+    default = false,
+) {
+    compatibleWith(GTASA_CLASSIC)
+    dependsOn(modloaderPatch, modloaderLibrariesPatch, cleoPatch)
+    execute {
+        // In CLEO's own folder: the script reads cleo\FreeRoamSub.ini, and CLEO loads scripts and text from there only.
+        addMod("CLEO", *listOf("FreeRoamSub_FXT.csa", "FreeRoamSub.ini", "English.fxt").map { it to "FreeRoamSubtitled/$it" }.toTypedArray())
+    }
+}
+
+@Suppress("unused")
+val properVehicleDamagePatch = rawResourcePatch(
+    name = "Proper Vehicle Damage",
+    description = "Soft-body damage: vehicles dent where they are hit, and damage affects driving. Experimental. Settings in Options, Mod Loader.",
+    default = false,
+) {
+    compatibleWith(GTASA_CLASSIC)
+    dependsOn(modloaderPatch, modloaderLibrariesPatch)
+    execute { addMod("ProperVehicleDamage", "libProperVehicleDamage.so" to "libProperVehicleDamage.so") }
+}
+
+@Suppress("unused")
 val project2dfxPatch = rawResourcePatch(
     name = "Project2DFX",
     description = "Lamps and traffic lights visible to the horizon and a longer draw distance. Costs about 20% CPU; lower the distances in SALodLights.ini for more FPS.",

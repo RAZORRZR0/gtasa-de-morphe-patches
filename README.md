@@ -252,6 +252,8 @@ For `com.rockstargames.gtasa` **2.11.311** (arm64), the full single APK (about 2
 | **Add PS2 graphics** | on | SkyGFX: PS2 shaders, lighting, sun, colour filter and glow (filter and glow need Effects on High). |
 | **Use PS2 weather colours** | on | PS2 1.03 time cycle and seabed. Made for **Add PS2 graphics**. |
 | **Add CLEO script support** | off | [CLEO Android](https://github.com/RAZORRZR0/CLEO-ANDROID) ported to 2.11 arm64, with the CLEO 4 and [CLEO 5](https://github.com/cleolibrary/CLEO5) opcodes (MP3 and WAV audio streams included) and all 318 [CLEO+](https://github.com/JuniorDjjr/CLEOPlus) opcodes built in: `.csa` scripts start with the game, and so do PC `.cs` scripts, whose PC addresses reach 2.11's functions and variables of the same name, `.csi` scripts from the CLEO menu (swipe from the top of the screen to the bottom through the centre, or tap the CLEO tab after a save loads; tap a running script again to stop it). Scripts go in `files/modloader/CLEO/`; it comes with the 14 SA scripts ported to 2.11, all started from the menu. Settings in the menu edits the ini files in the CLEO folder. For PC scripts' key checks, the movement stick presses W A S D and accelerate (the jetpack's up) presses Left Shift. |
+| **Free Roam Subtitled** | off | English subtitles for free roam speech and the police scanner. Adds **CLEO**. Settings in `files/modloader/CLEO/FreeRoamSub.ini`. |
+| **Proper Vehicle Damage** | off | Soft-body damage: vehicles dent where they are hit, panels come loose, and damage affects driving. Experimental. Settings in Options → Mod Loader. |
 | **Add extra map props** | on | [Project Props 4](https://github.com/user-grinch/Project-Props): thousands of props. Downloads 90 MB while patching (needs internet), each file hash-checked. Needs **Raise game limits**. |
 
 Each mod goes into its own folder under `files/modloader/`, under the name its README suggests, so it replaces a copy
@@ -264,6 +266,9 @@ benchmark. Each patch turns its own part on in `PerfBoost.ini` or `PerfOverlay.i
 `PerfBoost` and `PerfOverlay`; the mod loader's is `files/modloader/modloader.log`.
 
 ## Credits
+
+**Mod authors:** if your work is included here and you want it removed or credited differently, please
+[open an issue](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/issues/new) and it will be taken out.
 
 - **Rubbish-DE**: the PC mod by **H4V3NART**, ported here to Android (AML mod and on-device pak builder).
 - **Project Props 4**: [user-grinch](https://github.com/user-grinch/Project-Props).
@@ -278,7 +283,8 @@ benchmark. Each patch turns its own part on in `PerfBoost.ini` or `PerfOverlay.i
   [skygfx](https://github.com/aap/skygfx) and JuniorDjjr's SkyGfx Extended; the PS2 time cycle and seabed are from GTA:
   San Andreas for PS2 1.03 (Rockstar Games), extracted by Kevin.
 - **Proper Vehicle Damage** (PC, GTA III, Vice City and San Andreas): the mod by **Jéssica Natália**
-  ([Patreon](https://www.patreon.com/jessica_natalia)). Our Android port of it is not part of these patches.
+  ([Patreon](https://www.patreon.com/jessica_natalia)). Android port: RAZORRZR0.
+- **Free Roam Subtitled**: the CLEO script and its texts by **Kaizo M**, adapted to 2.11.
 - **AMD FidelityFX Super Resolution 1** (FSR in *Add PS2 graphics*): AMD, MIT license.
 - **SA:COOP** (*Add online co-op*): the original co-op mod and its animation packs by
   [Karimov-Akbar](https://github.com/Karimov-Akbar/sa-coop) (MIT); Definitive Edition port:
