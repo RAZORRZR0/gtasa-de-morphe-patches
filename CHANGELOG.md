@@ -1,3 +1,9 @@
+## [1.9.0-dev.5](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.9.0-dev.4...v1.9.0-dev.5) (2027-01-01)
+
+### ✨ New Features
+
+* GTA: SA classic 2.11: CLEO, Free Roam Subtitled and Proper Vehicle Damage on by default ([64ac59c](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/64ac59cd604143eb9ad448c77191662a947e947b))
+
 ## [1.9.0-dev.4](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.9.0-dev.3...v1.9.0-dev.4) (2027-01-01)
 
 ### ✨ New Features

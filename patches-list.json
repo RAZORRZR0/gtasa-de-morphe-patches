@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.9.0-dev.4",
+  "version": "1.9.0-dev.5",
   "patches": [
     {
       "name": "CLEO",
@@ -32,7 +32,7 @@
     {
       "name": "CLEO",
       "description": "CLEO Android for 2.11 with CLEO 4, CLEO 5 and CLEO+ opcodes: runs .csa, .csi and PC .cs scripts from modloader/CLEO/. Swipe down for the script menu. Includes 14 ported SA scripts: cheats, car spawn, jetpack, flying, mission selector and more.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -140,7 +140,7 @@
     {
       "name": "Free Roam Subtitled",
       "description": "English subtitles for what people say in free roam, and for the police scanner. Settings in CLEO/FreeRoamSub.ini. Needs CLEO.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -669,7 +669,7 @@
     {
       "name": "Proper Vehicle Damage",
       "description": "Soft-body damage: vehicles dent where they are hit, and damage affects driving. Experimental. Settings in Options, Mod Loader.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
