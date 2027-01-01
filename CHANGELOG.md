@@ -1,3 +1,9 @@
+## [1.9.0-dev.3](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.9.0-dev.2...v1.9.0-dev.3) (2027-01-01)
+
+### ✨ New Features
+
+* GTA: SA classic 2.11: real-time shadows on by default, smoother with the sun and without jagged lines; ambient occlusion on by default ([b601d22](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/b601d220abf12c87eff49a6fb5702ea043faf22e))
+
 ## [1.9.0-dev.2](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.9.0-dev.1...v1.9.0-dev.2) (2027-01-01)
 
 ### ✨ New Features
