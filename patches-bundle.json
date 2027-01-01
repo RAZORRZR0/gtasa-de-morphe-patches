@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-14T21:38:19",
-  "description": "## [1.9.0-dev.1](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.8.0...v1.9.0-dev.1) (2026-12-14)\n\n### ✨ New Features\n\n* classic SA mod loader runs AML mods (Mod Loader v0.4.1-dev.1, adds libAML.so) ([73bc41f](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/73bc41f367c036007f98e4326307e0cfb52ca03d))",
-  "download_url": "https://github.com/RAZORRZR0/gtasa-de-morphe-patches/releases/download/v1.9.0-dev.1/patches-1.9.0-dev.1.mpp",
+  "created_at": "2027-01-01T12:54:55",
+  "description": "## [1.9.0-dev.2](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.9.0-dev.1...v1.9.0-dev.2) (2027-01-01)\n\n### ✨ New Features\n\n* GTA: SA classic 2.11: PS2 colour filter that matches PC SkyGFX, ambient occlusion option, and shadow fixes for cars, boats and lamps ([0f813f1](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/0f813f1f62df6a91f3dc228b06fc90632b59b686))",
+  "download_url": "https://github.com/RAZORRZR0/gtasa-de-morphe-patches/releases/download/v1.9.0-dev.2/patches-1.9.0-dev.2.mpp",
   "signature_download_url": "",
-  "version": "1.9.0-dev.1"
+  "version": "1.9.0-dev.2"
 }

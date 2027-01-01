@@ -1,3 +1,9 @@
+## [1.9.0-dev.2](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.9.0-dev.1...v1.9.0-dev.2) (2027-01-01)
+
+### ✨ New Features
+
+* GTA: SA classic 2.11: PS2 colour filter that matches PC SkyGFX, ambient occlusion option, and shadow fixes for cars, boats and lamps ([0f813f1](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/0f813f1f62df6a91f3dc228b06fc90632b59b686))
+
 ## [1.9.0-dev.1](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.8.0...v1.9.0-dev.1) (2026-12-14)
 
 ### ✨ New Features
