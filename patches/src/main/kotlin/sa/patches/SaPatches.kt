@@ -281,7 +281,7 @@ val limitAdjusterPatch = rawResourcePatch(
 val cleoPatch = rawResourcePatch(
     name = "CLEO",
     description = "CLEO Android for 2.11 with CLEO 4, CLEO 5 and CLEO+ opcodes: runs .csa, .csi and PC .cs scripts from modloader/CLEO/. Swipe down for the script menu. Includes 14 ported SA scripts: cheats, car spawn, jetpack, flying, mission selector and more.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(GTASA_CLASSIC)
     dependsOn(modloaderPatch, modloaderLibrariesPatch)
@@ -314,7 +314,7 @@ val realTrafficFixPatch = rawResourcePatch(
 val freeRoamSubtitledPatch = rawResourcePatch(
     name = "Free Roam Subtitled",
     description = "English subtitles for what people say in free roam, and for the police scanner. Settings in CLEO/FreeRoamSub.ini. Needs CLEO.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(GTASA_CLASSIC)
     dependsOn(modloaderPatch, modloaderLibrariesPatch, cleoPatch)
@@ -328,7 +328,7 @@ val freeRoamSubtitledPatch = rawResourcePatch(
 val properVehicleDamagePatch = rawResourcePatch(
     name = "Proper Vehicle Damage",
     description = "Soft-body damage: vehicles dent where they are hit, and damage affects driving. Experimental. Settings in Options, Mod Loader.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(GTASA_CLASSIC)
     dependsOn(modloaderPatch, modloaderLibrariesPatch)
