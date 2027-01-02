@@ -1,3 +1,9 @@
+## [1.9.0-dev.7](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.9.0-dev.6...v1.9.0-dev.7) (2027-01-02)
+
+### 🐛 Bug Fixes
+
+* GTA: SA classic 2.11: RoSA Evolved and other texture packs work dropped into modloader/ as they are, and no longer crash the game; the Mod Loader menu shows the values a preset uses ([73766cb](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/73766cb0c0a50b7f35a3b9212eabdfed0ffb89e1))
+
 ## [1.9.0-dev.6](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.9.0-dev.5...v1.9.0-dev.6) (2027-01-01)
 
 ### ✨ New Features
