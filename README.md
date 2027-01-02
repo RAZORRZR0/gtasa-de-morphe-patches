@@ -43,7 +43,7 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 > Morphe Manager shows the patches as new: check your selection once before patching.
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.8.0](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/releases/tag/v1.8.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;27 patches total
+> **[v1.9.0-dev.7](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/releases/tag/v1.9.0-dev.7)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;29 patches total
 <details open>
 <summary>📦 GTA: SA&nbsp;&nbsp;•&nbsp;&nbsp;10 patches</summary>
 <br>
@@ -71,7 +71,7 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 </details>
 
 <details open>
-<summary>📦 GTA: SA (classic)&nbsp;&nbsp;•&nbsp;&nbsp;14 patches</summary>
+<summary>📦 GTA: SA (classic)&nbsp;&nbsp;•&nbsp;&nbsp;16 patches</summary>
 <br>
 
 **Package name:** `com.rockstargames.gtasa`
@@ -84,6 +84,7 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [CLEO](#cleo) | CLEO Android for 2.11 with CLEO 4, CLEO 5 and CLEO+ opcodes: runs .csa, .csi and PC .cs scripts from modloader/CLEO/. Swipe down for the script menu. Includes 14 ported SA scripts: cheats, car spawn, jetpack, flying, mission selector and more. |  |
+| [Free Roam Subtitled](#free-roam-subtitled) | English subtitles for what people say in free roam, and for the police scanner. Settings in CLEO/FreeRoamSub.ini. Needs CLEO. |  |
 | [Limit Adjuster](#limit-adjuster) | Open Limit Adjuster: PC "unlimited" pool sizes, so big map and vehicle mods don't crash. |  |
 | [Mod Loader](#mod-loader) | Loads mods from folders in GTASA/modloader/ in internal storage (asks for All files access) or Android/data/com.rockstargames.gtasa/files/modloader/. Manage them in Options, Mod Loader. |  |
 | [PC Loading Screen](#pc-loading-screen) | PC-style loading screens: the game's pictures in a random order, crossfading. |  |
@@ -95,8 +96,9 @@ The sections up to *GTA: Chinatown Wars* are about San Andreas – Definitive Ed
 | [PerfOverlay: Benchmark](#perfoverlay-benchmark) | At every start, flies from Grove Street to San Fierro and shows average FPS, 1% low and stutters. Saved to PerfOverlay/Benchmark.txt. | • Speed<br>• Start delay |
 | [Project Props](#project-props) | Project Props 4: thousands of props across the map. Downloads 90 MB while patching (needs internet). Needs Limit Adjuster. |  |
 | [Project2DFX](#project2dfx) | Lamps and traffic lights visible to the horizon and a longer draw distance. Costs about 20% CPU; lower the distances in SALodLights.ini for more FPS. |  |
+| [Proper Vehicle Damage](#proper-vehicle-damage) | Soft-body damage: vehicles dent where they are hit, and damage affects driving. Experimental. Settings in Options, Mod Loader. |  |
 | [Real Traffic Fix](#real-traffic-fix) | Traffic with real physics: slows for cars, walls and slopes ahead, speeds up on free roads, honks less and keeps slow vehicles in the slow lane. |  |
-| [SkyGFX](#skygfx) | PS2 shaders, lighting, sun, colour filter and glow (filter and glow need Effects on High). Settings in SkyGFX/skygfx.ini. | • Experimental shadows |
+| [SkyGFX](#skygfx) | PS2 shaders, lighting, sun, colour filter and glow, plus volumetric clouds, sun rays, wet roads and better water (most need Effects on High). Settings in SkyGFX/skygfx.ini. | • Experimental shadows<br>• Graphics preset |
 
 </details>
 
@@ -240,7 +242,7 @@ For `com.rockstargames.gtasa` **2.11.311** (arm64), the full single APK (about 2
 
 | Patch | Default | What it does |
 |---|---|---|
-| **Add mod loader** | on | [Mod Loader for Android](https://github.com/RAZORRZR0/modloader-android), a port of thelink2012's modloader. Mods go in folders under `files/modloader/`; Options → Mod Loader turns them on and off. |
+| **Add mod loader** | on | [Mod Loader for Android](https://github.com/RAZORRZR0/modloader-android), a port of thelink2012's modloader. Mods go in folders under `files/modloader/`; Options → Mod Loader turns them on and off. AML mods (`.so`) load too. |
 | **Speed up rendering** | on | The render queue runs without a lock, and the render thread skips `eglMakeCurrent` when its context is already current (the driver submits GPU work on each call). The game thread also queues without the lock, RwIm3D's triangles (water, shadows, clouds, distant cars) reach the GL emulation in bulk instead of a call per vertex, and the car paint's reflection map is redrawn every second frame (`ReflectionsEvery` in PerfBoost.ini; 1 restores the game's every frame). Benchmark flight: **41.7 → 68.8 FPS** average, frames over 50 ms 62 → 13. |
 | **Unlock 60 FPS** | on | Stops the game from locking itself to 30 FPS. Option: limiter off, on, or as unpatched. |
 | **Raise CPU clocks for late frames** | on | Android performance hint (13+): higher CPU clocks when frames run late. Option: target 60, 45 or 30 FPS. |
@@ -251,7 +253,9 @@ For `com.rockstargames.gtasa` **2.11.311** (arm64), the full single APK (about 2
 | **Improve traffic AI** | on | [Real Traffic Fix](https://github.com/RAZORRZR0/real-traffic-fix) by Junior_Djjr: traffic drives with real physics, looks ahead for cars, walls and steep ground, speeds up on free roads and slows in turns, honks less, keeps slow vehicles in the slow lane, avoids lane changes next to you, and frees cars stuck in the ground. Settings in `files/modloader/RealTrafficFix/RealTrafficFix.ini`. |
 | **Add PS2 graphics** | on | SkyGFX: PS2 shaders, lighting, sun, colour filter and glow (filter and glow need Effects on High). |
 | **Use PS2 weather colours** | on | PS2 1.03 time cycle and seabed. Made for **Add PS2 graphics**. |
-| **Add CLEO script support** | off | [CLEO Android](https://github.com/RAZORRZR0/CLEO-ANDROID) ported to 2.11 arm64, with the CLEO 4 and [CLEO 5](https://github.com/cleolibrary/CLEO5) opcodes (MP3 and WAV audio streams included) and all 318 [CLEO+](https://github.com/JuniorDjjr/CLEOPlus) opcodes built in: `.csa` scripts start with the game, and so do PC `.cs` scripts, whose PC addresses reach 2.11's functions and variables of the same name, `.csi` scripts from the CLEO menu (swipe from the top of the screen to the bottom through the centre, or tap the CLEO tab after a save loads; tap a running script again to stop it). Scripts go in `files/modloader/CLEO/`; it comes with the 14 SA scripts ported to 2.11, all started from the menu. Settings in the menu edits the ini files in the CLEO folder. For PC scripts' key checks, the movement stick presses W A S D and accelerate (the jetpack's up) presses Left Shift. |
+| **Add CLEO script support** | on | [CLEO Android](https://github.com/RAZORRZR0/CLEO-ANDROID) ported to 2.11 arm64, with the CLEO 4 and [CLEO 5](https://github.com/cleolibrary/CLEO5) opcodes (MP3 and WAV audio streams included) and all 318 [CLEO+](https://github.com/JuniorDjjr/CLEOPlus) opcodes built in: `.csa` scripts start with the game, and so do PC `.cs` scripts, whose PC addresses reach 2.11's functions and variables of the same name, `.csi` scripts from the CLEO menu (swipe from the top of the screen to the bottom through the centre, or tap the CLEO tab after a save loads; tap a running script again to stop it). Scripts go in `files/modloader/CLEO/`; it comes with the 14 SA scripts ported to 2.11, all started from the menu. Settings in the menu edits the ini files in the CLEO folder. For PC scripts' key checks, the movement stick presses W A S D and accelerate (the jetpack's up) presses Left Shift. |
+| **Free Roam Subtitled** | on | English subtitles for free roam speech and the police scanner. Adds **CLEO**. Settings in `files/modloader/CLEO/FreeRoamSub.ini`. |
+| **Proper Vehicle Damage** | on | Soft-body damage: vehicles dent where they are hit, panels come loose, and damage affects driving. Experimental. Settings in Options → Mod Loader. |
 | **Add extra map props** | on | [Project Props 4](https://github.com/user-grinch/Project-Props): thousands of props. Downloads 90 MB while patching (needs internet), each file hash-checked. Needs **Raise game limits**. |
 
 Each mod goes into its own folder under `files/modloader/`, under the name its README suggests, so it replaces a copy
@@ -265,6 +269,9 @@ benchmark. Each patch turns its own part on in `PerfBoost.ini` or `PerfOverlay.i
 
 ## Credits
 
+**Mod authors:** if your work is included here and you want it removed or credited differently, please
+[open an issue](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/issues/new) and it will be taken out.
+
 - **Rubbish-DE**: the PC mod by **H4V3NART**, ported here to Android (AML mod and on-device pak builder).
 - **Project Props 4**: [user-grinch](https://github.com/user-grinch/Project-Props).
 - **AML** (Android Mod Loader): RusJJ.
@@ -274,9 +281,13 @@ benchmark. Each patch turns its own part on in `PerfBoost.ini` or `PerfOverlay.i
 - **Classic SA mods** (ported to 2.11 by RAZORRZR0): Open Limit Adjuster by ThirteenAG and the
   [GTAmodding](https://github.com/GTAmodding/III.VC.SA.LimitAdjuster) community (MIT);
   [Project2DFX](https://github.com/ThirteenAG/III.VC.SA.IV.Project2DFX) by ThirteenAG (GPL-3.0);
-  [Real Traffic Fix](https://github.com/JuniorDjjr/real-traffic-fix) by Junior_Djjr (MIT); SkyGFX from aap's
-  [skygfx](https://github.com/aap/skygfx) and JuniorDjjr's SkyGfx Extended; the PS2 time cycle and seabed are from GTA:
+  [Real Traffic Fix](https://github.com/JuniorDjjr/real-traffic-fix) by Junior_Djjr (MIT); [SkyGFX](https://github.com/RAZORRZR0/SkyGFX-Android)
+  from RusJJ's [SkyGfxMobile](https://github.com/Jwkddj/GTASA_SkyGfxMobile) (MIT), aap's
+  [skygfx](https://github.com/aap/skygfx) (MIT) and JuniorDjjr's SkyGfx Extended; the PS2 time cycle and seabed are from GTA:
   San Andreas for PS2 1.03 (Rockstar Games), extracted by Kevin.
+- **Proper Vehicle Damage** (PC, GTA III, Vice City and San Andreas): the mod by **Jéssica Natália**
+  ([Patreon](https://www.patreon.com/jessica_natalia)). Android port: RAZORRZR0.
+- **Free Roam Subtitled**: the CLEO script and its texts by **Kaizo M**, adapted to 2.11.
 - **AMD FidelityFX Super Resolution 1** (FSR in *Add PS2 graphics*): AMD, MIT license.
 - **SA:COOP** (*Add online co-op*): the original co-op mod and its animation packs by
   [Karimov-Akbar](https://github.com/Karimov-Akbar/sa-coop) (MIT); Definitive Edition port:

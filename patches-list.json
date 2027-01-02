@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.8.0",
+  "version": "1.9.0-dev.7",
   "patches": [
     {
       "name": "CLEO",
@@ -32,7 +32,7 @@
     {
       "name": "CLEO",
       "description": "CLEO Android for 2.11 with CLEO 4, CLEO 5 and CLEO+ opcodes: runs .csa, .csi and PC .cs scripts from modloader/CLEO/. Swipe down for the script menu. Includes 14 ported SA scripts: cheats, car spawn, jetpack, flying, mission selector and more.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -127,6 +127,33 @@
           "targets": [
             {
               "version": "4.4.243",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Free Roam Subtitled",
+      "description": "English subtitles for what people say in free roam, and for the police scanner. Settings in CLEO/FreeRoamSub.ini. Needs CLEO.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.rockstargames.gtasa",
+          "name": "GTA: SA (classic)",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1B1B1B",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.11.311",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -640,6 +667,33 @@
       "options": []
     },
     {
+      "name": "Proper Vehicle Damage",
+      "description": "Soft-body damage: vehicles dent where they are hit, and damage affects driving. Experimental. Settings in Options, Mod Loader.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.rockstargames.gtasa",
+          "name": "GTA: SA (classic)",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1B1B1B",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.11.311",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "QoL",
       "description": "Save anywhere, teleport to waypoint, keep weapons after death or arrest, auto-reload, HUD toggle, ped and traffic density, skip startup logos. Settings on the pause menu's mods page.",
       "default": true,
@@ -803,7 +857,7 @@
     },
     {
       "name": "SkyGFX",
-      "description": "PS2 shaders, lighting, sun, colour filter and glow (filter and glow need Effects on High). Settings in SkyGFX/skygfx.ini.",
+      "description": "PS2 shaders, lighting, sun, colour filter and glow, plus volumetric clouds, sun rays, wet roads and better water (most need Effects on High). Settings in SkyGFX/skygfx.ini.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -833,8 +887,21 @@
           "description": "Real-time sun and moon shadows, and street lamps that light the world and cast shadows. Heavy on the GPU: lower FPS, more heat and battery drain, and a hot phone throttles. Needs OpenGL ES 3.",
           "required": false,
           "type": "kotlin.Boolean",
-          "default": false,
+          "default": true,
           "values": null
+        },
+        {
+          "key": "preset",
+          "title": "Graphics preset",
+          "description": "Medium and Low run faster: fewer lamps and lamp shadows, simpler shadow edges and clouds. Low also turns off ambient occlusion and the sharp close-up shadows. Can be changed in the game: Preset in SkyGFX/skygfx.ini.",
+          "required": false,
+          "type": "kotlin.String",
+          "default": "high",
+          "values": {
+            "High": "high",
+            "Medium": "medium",
+            "Low": "low"
+          }
         }
       ]
     }

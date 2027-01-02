@@ -6,12 +6,14 @@
 #   PERFBOOST      PerfBoost-Android                                      (git/PerfBoost-Android)
 #   LIMITADJUSTER  github.com/RAZORRZR0/III.VC.SA.LimitAdjuster-Android   (git/III.VC.SA.LimitAdjuster-Android)
 #   PROJECT2DFX    Project2DFX-Android                                    (git/Project2DFX-Android)
-#   SKYGFX         skygfx-android                                         (skygfx-android)
+#   SKYGFX         github.com/RAZORRZR0/SkyGFX-Android, its origin/main   (skygfx-android)
 #   PCLOADINGSCREEN PCLoadingScreen-Android                               (git/PCLoadingScreen-Android)
 #   PROJECTPROPS   github.com/RAZORRZR0/Project-Props-Android             (git/Project-Props-Android)
 #   CLEO           github.com/RAZORRZR0/CLEO-ANDROID                      (git/CLEO-ANDROID)
 #   REALTRAFFICFIX github.com/RAZORRZR0/real-traffic-fix                  (git/real-traffic-fix-Android)
-# PS2Timecyc/ (the PS2 time cycle in the mobile format, and the PS2 seabed) is kept in the resources as it is.
+#   PROPERVEHICLEDAMAGE ProperVehicleDamage-Android                       (git/ProperVehicleDamage-Android)
+# FreeRoamSubtitled/ (Kaizo M's CLEO script, with its PC addresses changed to 2.11's symbols) and
+# PS2Timecyc/ (the PS2 time cycle in the mobile format, and the PS2 seabed) are kept in the resources as they are.
 set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"
 OUT="$HERE/../../patches/src/main/resources/sa"
@@ -24,7 +26,7 @@ mkdir -p "$OUT/modloader"
 echo "== modloader ($MODLOADER)"
 "$MODLOADER/build.sh"
 rm -f "$OUT"/modloader/*.so
-cp "$MODLOADER"/build/libmodloader.so "$MODLOADER"/build/libstd.*.so "$MODLOADER"/build/libshadowhook_nothing.so "$OUT/modloader/"
+cp "$MODLOADER"/build/libmodloader.so "$MODLOADER"/build/libstd.*.so "$MODLOADER"/build/libAML.so "$MODLOADER"/build/libshadowhook_nothing.so "$OUT/modloader/"
 
 plugin() {  # plugin <repo> <name>: builds lib<name>.so and its default <name>.ini
     echo "== $2 ($1)"
@@ -45,9 +47,9 @@ plugin "$PERFBOOST" PerfBoost
 NDK="${ANDROID_NDK:-$HOME/Library/Android/sdk/ndk/27.3.13750724}"
 TMP="$(mktemp -d)"
 trap 'rm -rf "${TMP:?}"' EXIT
-mod() {  # mod <repo> <dir in it with CMakeLists.txt> <library>
+mod() {  # mod <repo> <dir in it with CMakeLists.txt> <library> [commit]
     echo "== $3 ($1)"
-    mkdir -p "$TMP/$3" && git -C "$1" archive HEAD | tar -x -C "$TMP/$3"
+    mkdir -p "$TMP/$3" && git -C "$1" archive "${4:-HEAD}" | tar -x -C "$TMP/$3"
     cmake -S "$TMP/$3/$2" -B "$TMP/$3/build" -G Ninja -DCMAKE_TOOLCHAIN_FILE="$NDK/build/cmake/android.toolchain.cmake" \
         -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-28 -DANDROID_STL=c++_static -DCMAKE_BUILD_TYPE=Release \
         -DML="$MODLOADER" >/dev/null
@@ -57,9 +59,10 @@ mod() {  # mod <repo> <dir in it with CMakeLists.txt> <library>
 mod "${LIMITADJUSTER:-$ROOT/sa211/git/III.VC.SA.LimitAdjuster-Android}" . libIII.VC.SA.LimitAdjuster.so
 mod "${PROJECT2DFX:-$ROOT/sa211/git/Project2DFX-Android}" . libSALodLights.so
 git -C "${PROJECT2DFX:-$ROOT/sa211/git/Project2DFX-Android}" show HEAD:data/SALodLights.dat > "$OUT/SALodLights.dat"
-mod "${SKYGFX:-$ROOT/sa211/skygfx-android}" . libskygfx.so
+git -C "${SKYGFX:-$ROOT/sa211/skygfx-android}" fetch -q origin main
+mod "${SKYGFX:-$ROOT/sa211/skygfx-android}" . libskygfx.so origin/main
 # Its default skygfx.ini (kDefaults in src/main.cpp, as the plugin writes it), so the patch can set keys in it
-git -C "${SKYGFX:-$ROOT/sa211/skygfx-android}" show HEAD:src/main.cpp | python3 -c '
+git -C "${SKYGFX:-$ROOT/sa211/skygfx-android}" show origin/main:src/main.cpp | python3 -c '
 import re, sys
 body = re.search(r"kDefaults\[\]\s*=\s*\{(.*?)\n\s*\};", sys.stdin.read(), re.S).group(1)
 text = "[SkyGfx]\n"
@@ -69,6 +72,7 @@ open(sys.argv[1], "w").write(text)' "$OUT/skygfx.ini"
 mod "${PCLOADINGSCREEN:-$ROOT/sa211/git/PCLoadingScreen-Android}" . libPCLoadingScreen.so
 mod "${CLEO:-$ROOT/sa211/git/CLEO-ANDROID}" . libCLEO.so
 mod "${REALTRAFFICFIX:-$ROOT/sa211/git/real-traffic-fix-Android}" android libRealTrafficFix.so
+mod "${PROPERVEHICLEDAMAGE:-$ROOT/sa211/git/ProperVehicleDamage-Android}" . libProperVehicleDamage.so
 PROPS="${PROJECTPROPS:-$ROOT/sa211/git/Project-Props-Android}"
 mod "$PROPS" android libProjectProps.so
 # The props themselves are downloaded while patching, from upstream at the commit ProjectPropsData pins: list them

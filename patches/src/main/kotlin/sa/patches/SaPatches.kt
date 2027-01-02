@@ -117,7 +117,8 @@ private fun ResourcePatchContext.setIni(path: String, vararg values: Pair<String
     for ((key, value) in values) {
         val line = Regex("(?m)^$key *=.*$")
         if (!line.containsMatchIn(ini)) throw PatchException("${file.name} has no $key")
-        ini = ini.replace(line, "$key = $value $SET_BY_PATCH")
+        // the {...} list of choices stays: Mod Loader's settings editor reads it
+        ini = ini.replace(line) { old -> "$key = $value $SET_BY_PATCH" + (Regex("\\{.*\\}").find(old.value)?.let { " ${it.value}" } ?: "") }
     }
     file.writeText(ini)
 }
@@ -281,7 +282,7 @@ val limitAdjusterPatch = rawResourcePatch(
 val cleoPatch = rawResourcePatch(
     name = "CLEO",
     description = "CLEO Android for 2.11 with CLEO 4, CLEO 5 and CLEO+ opcodes: runs .csa, .csi and PC .cs scripts from modloader/CLEO/. Swipe down for the script menu. Includes 14 ported SA scripts: cheats, car spawn, jetpack, flying, mission selector and more.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(GTASA_CLASSIC)
     dependsOn(modloaderPatch, modloaderLibrariesPatch)
@@ -311,6 +312,31 @@ val realTrafficFixPatch = rawResourcePatch(
 }
 
 @Suppress("unused")
+val freeRoamSubtitledPatch = rawResourcePatch(
+    name = "Free Roam Subtitled",
+    description = "English subtitles for what people say in free roam, and for the police scanner. Settings in CLEO/FreeRoamSub.ini. Needs CLEO.",
+    default = true,
+) {
+    compatibleWith(GTASA_CLASSIC)
+    dependsOn(modloaderPatch, modloaderLibrariesPatch, cleoPatch)
+    execute {
+        // In CLEO's own folder: the script reads cleo\FreeRoamSub.ini, and CLEO loads scripts and text from there only.
+        addMod("CLEO", *listOf("FreeRoamSub_FXT.csa", "FreeRoamSub.ini", "English.fxt").map { it to "FreeRoamSubtitled/$it" }.toTypedArray())
+    }
+}
+
+@Suppress("unused")
+val properVehicleDamagePatch = rawResourcePatch(
+    name = "Proper Vehicle Damage",
+    description = "Soft-body damage: vehicles dent where they are hit, and damage affects driving. Experimental. Settings in Options, Mod Loader.",
+    default = true,
+) {
+    compatibleWith(GTASA_CLASSIC)
+    dependsOn(modloaderPatch, modloaderLibrariesPatch)
+    execute { addMod("ProperVehicleDamage", "libProperVehicleDamage.so" to "libProperVehicleDamage.so") }
+}
+
+@Suppress("unused")
 val project2dfxPatch = rawResourcePatch(
     name = "Project2DFX",
     description = "Lamps and traffic lights visible to the horizon and a longer draw distance. Costs about 20% CPU; lower the distances in SALodLights.ini for more FPS.",
@@ -324,20 +350,27 @@ val project2dfxPatch = rawResourcePatch(
 @Suppress("unused")
 val skygfxPatch = rawResourcePatch(
     name = "SkyGFX",
-    description = "PS2 shaders, lighting, sun, colour filter and glow (filter and glow need Effects on High). Settings in SkyGFX/skygfx.ini.",
+    description = "PS2 shaders, lighting, sun, colour filter and glow, plus volumetric clouds, sun rays, wet roads and better water (most need Effects on High). Settings in SkyGFX/skygfx.ini.",
     default = true,
 ) {
     compatibleWith(GTASA_CLASSIC)
     dependsOn(modloaderPatch, modloaderLibrariesPatch)
     val shadows by booleanOption(
         key = "experimentalShadows",
-        default = false,
+        default = true,
         title = "Experimental shadows",
         description = "Real-time sun and moon shadows, and street lamps that light the world and cast shadows. Heavy on the GPU: lower FPS, more heat and battery drain, and a hot phone throttles. Needs OpenGL ES 3.",
     )
+    val preset by stringOption(
+        key = "preset",
+        default = "high",
+        values = mapOf("High" to "high", "Medium" to "medium", "Low" to "low"),
+        title = "Graphics preset",
+        description = "Medium and Low run faster: fewer lamps and lamp shadows, simpler shadow edges and clouds. Low also turns off ambient occlusion and the sharp close-up shadows. Can be changed in the game: Preset in SkyGFX/skygfx.ini.",
+    )
     execute {
         addMod("SkyGFX", "libskygfx.so" to "libskygfx.so", "skygfx.ini" to "skygfx.ini")
-        setIni("$MODS/SkyGFX/skygfx.ini", "Shadows" to (if (shadows == true) 1 else 0))
+        setIni("$MODS/SkyGFX/skygfx.ini", "Shadows" to (if (shadows == true) 1 else 0), "Preset" to (preset ?: "high"))
     }
 }
 

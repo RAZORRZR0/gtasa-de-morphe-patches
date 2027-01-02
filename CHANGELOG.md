@@ -1,3 +1,45 @@
+## [1.9.0-dev.7](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.9.0-dev.6...v1.9.0-dev.7) (2027-01-02)
+
+### 🐛 Bug Fixes
+
+* GTA: SA classic 2.11: RoSA Evolved and other texture packs work dropped into modloader/ as they are, and no longer crash the game; the Mod Loader menu shows the values a preset uses ([73766cb](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/73766cb0c0a50b7f35a3b9212eabdfed0ffb89e1))
+
+## [1.9.0-dev.6](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.9.0-dev.5...v1.9.0-dev.6) (2027-01-01)
+
+### ✨ New Features
+
+* GTA: SA classic 2.11: SkyGFX 1.0.0 with better water, wet roads, sun rays, mist, sharper upscaling, colour looks and Low, Medium and High presets ([d2827a3](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/d2827a3eb363e21630244c32be8ae10720e5022e))
+
+## [1.9.0-dev.5](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.9.0-dev.4...v1.9.0-dev.5) (2027-01-01)
+
+### ✨ New Features
+
+* GTA: SA classic 2.11: CLEO, Free Roam Subtitled and Proper Vehicle Damage on by default ([64ac59c](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/64ac59cd604143eb9ad448c77191662a947e947b))
+
+## [1.9.0-dev.4](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.9.0-dev.3...v1.9.0-dev.4) (2027-01-01)
+
+### ✨ New Features
+
+* GTA: SA classic 2.11: Proper Vehicle Damage and Free Roam Subtitled patches, both off by default ([71efac1](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/71efac1f71df535999cda4003615a77fdb232b07))
+
+## [1.9.0-dev.3](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.9.0-dev.2...v1.9.0-dev.3) (2027-01-01)
+
+### ✨ New Features
+
+* GTA: SA classic 2.11: real-time shadows on by default, smoother with the sun and without jagged lines; ambient occlusion on by default ([b601d22](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/b601d220abf12c87eff49a6fb5702ea043faf22e))
+
+## [1.9.0-dev.2](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.9.0-dev.1...v1.9.0-dev.2) (2027-01-01)
+
+### ✨ New Features
+
+* GTA: SA classic 2.11: PS2 colour filter that matches PC SkyGFX, ambient occlusion option, and shadow fixes for cars, boats and lamps ([0f813f1](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/0f813f1f62df6a91f3dc228b06fc90632b59b686))
+
+## [1.9.0-dev.1](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.8.0...v1.9.0-dev.1) (2026-12-14)
+
+### ✨ New Features
+
+* classic SA mod loader runs AML mods (Mod Loader v0.4.1-dev.1, adds libAML.so) ([73bc41f](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/73bc41f367c036007f98e4326307e0cfb52ca03d))
+
 ## [1.8.0](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.7.0...v1.8.0) (2026-12-13)
 
 ### ✨ New Features
